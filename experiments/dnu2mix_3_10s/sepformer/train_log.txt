@@ -1,0 +1,200 @@
+Epoch 001/200 | step=987 | lr=5.01e-05 | train_loss=1.005 (SI-SDRi=-1.005 dB) | valid_loss=-1.445 (SI-SDR=1.445, SI-SDRi=1.443 dB) | best=1.445 | nonfinite=0 | time=417.03s (22.18 mix/s) | vram=46117 MiB *BEST*
+Epoch 002/200 | step=1974 | lr=1.00e-04 | train_loss=-1.580 (SI-SDRi=1.579 dB) | valid=SKIP | best=1.445 | nonfinite=0 | time=356.08s (22.17 mix/s) | vram=46117 MiB
+Epoch 003/200 | step=2961 | lr=1.50e-04 | train_loss=-2.870 (SI-SDRi=2.870 dB) | valid=SKIP | best=1.445 | nonfinite=0 | time=356.14s (22.17 mix/s) | vram=46117 MiB
+Epoch 004/200 | step=3948 | lr=1.50e-04 | train_loss=-4.194 (SI-SDRi=4.196 dB) | valid=SKIP | best=1.445 | nonfinite=0 | time=357.0s (22.12 mix/s) | vram=46125 MiB
+Epoch 005/200 | step=4935 | lr=1.50e-04 | train_loss=-5.450 (SI-SDRi=5.450 dB) | valid_loss=-5.926 (SI-SDR=5.926, SI-SDRi=5.924 dB) | best=5.926 | nonfinite=0 | time=417.99s (22.12 mix/s) | vram=46125 MiB *BEST*
+Epoch 006/200 | step=5922 | lr=1.50e-04 | train_loss=-6.298 (SI-SDRi=6.299 dB) | valid=SKIP | best=5.926 | nonfinite=0 | time=356.64s (22.14 mix/s) | vram=46125 MiB
+Epoch 007/200 | step=6909 | lr=1.50e-04 | train_loss=-6.871 (SI-SDRi=6.871 dB) | valid=SKIP | best=5.926 | nonfinite=0 | time=356.83s (22.13 mix/s) | vram=46125 MiB
+Epoch 008/200 | step=7896 | lr=1.50e-04 | train_loss=-7.422 (SI-SDRi=7.422 dB) | valid=SKIP | best=5.926 | nonfinite=0 | time=357.03s (22.12 mix/s) | vram=46125 MiB
+Epoch 009/200 | step=8883 | lr=1.50e-04 | train_loss=-7.727 (SI-SDRi=7.726 dB) | valid=SKIP | best=5.926 | nonfinite=0 | time=356.55s (22.15 mix/s) | vram=46125 MiB
+Epoch 010/200 | step=9870 | lr=1.50e-04 | train_loss=-8.175 (SI-SDRi=8.174 dB) | valid_loss=-7.101 (SI-SDR=7.101, SI-SDRi=7.099 dB) | best=7.101 | nonfinite=0 | time=419.06s (22.08 mix/s) | vram=46125 MiB *BEST*
+Epoch 011/200 | step=10857 | lr=1.49e-04 | train_loss=-8.267 (SI-SDRi=8.268 dB) | valid=SKIP | best=7.101 | nonfinite=0 | time=356.65s (22.14 mix/s) | vram=46125 MiB
+Epoch 012/200 | step=11844 | lr=1.49e-04 | train_loss=-8.649 (SI-SDRi=8.648 dB) | valid=SKIP | best=7.101 | nonfinite=0 | time=357.16s (22.11 mix/s) | vram=46125 MiB
+Epoch 013/200 | step=12831 | lr=1.49e-04 | train_loss=-9.117 (SI-SDRi=9.117 dB) | valid=SKIP | best=7.101 | nonfinite=0 | time=356.95s (22.12 mix/s) | vram=46125 MiB
+Epoch 014/200 | step=13818 | lr=1.49e-04 | train_loss=-9.630 (SI-SDRi=9.630 dB) | valid=SKIP | best=7.101 | nonfinite=0 | time=357.48s (22.09 mix/s) | vram=46126 MiB
+Epoch 015/200 | step=14805 | lr=1.49e-04 | train_loss=-10.102 (SI-SDRi=10.102 dB) | valid_loss=-8.083 (SI-SDR=8.083, SI-SDRi=8.081 dB) | best=8.083 | nonfinite=0 | time=418.69s (22.1 mix/s) | vram=46126 MiB *BEST*
+Epoch 016/200 | step=15792 | lr=1.48e-04 | train_loss=-10.548 (SI-SDRi=10.549 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.33s (22.1 mix/s) | vram=46126 MiB
+Epoch 017/200 | step=16779 | lr=1.48e-04 | train_loss=-10.855 (SI-SDRi=10.855 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.8s (22.07 mix/s) | vram=46126 MiB
+Epoch 018/200 | step=17766 | lr=1.48e-04 | train_loss=-11.323 (SI-SDRi=11.322 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=356.96s (22.12 mix/s) | vram=46126 MiB
+Epoch 019/200 | step=18753 | lr=1.48e-04 | train_loss=-11.681 (SI-SDRi=11.680 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.29s (22.1 mix/s) | vram=46126 MiB
+Epoch 020/200 | step=19740 | lr=1.47e-04 | train_loss=-11.793 (SI-SDRi=11.793 dB) | valid_loss=-7.781 (SI-SDR=7.781, SI-SDRi=7.779 dB) | best=8.083 | nonfinite=0 | time=419.46s (22.05 mix/s) | vram=46126 MiB
+Epoch 021/200 | step=20727 | lr=1.47e-04 | train_loss=-12.174 (SI-SDRi=12.174 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.81s (22.07 mix/s) | vram=46126 MiB
+Epoch 022/200 | step=21714 | lr=1.47e-04 | train_loss=-12.054 (SI-SDRi=12.053 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=356.34s (22.16 mix/s) | vram=46126 MiB
+Epoch 023/200 | step=22701 | lr=1.46e-04 | train_loss=-12.280 (SI-SDRi=12.279 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.55s (22.08 mix/s) | vram=46126 MiB
+Epoch 024/200 | step=23688 | lr=1.46e-04 | train_loss=-12.462 (SI-SDRi=12.461 dB) | valid=SKIP | best=8.083 | nonfinite=0 | time=357.28s (22.1 mix/s) | vram=46126 MiB
+Epoch 025/200 | step=24675 | lr=1.45e-04 | train_loss=-12.631 (SI-SDRi=12.629 dB) | valid_loss=-9.128 (SI-SDR=9.128, SI-SDRi=9.126 dB) | best=9.128 | nonfinite=0 | time=418.25s (22.13 mix/s) | vram=46126 MiB *BEST*
+Epoch 026/200 | step=25662 | lr=1.45e-04 | train_loss=-12.870 (SI-SDRi=12.870 dB) | valid=SKIP | best=9.128 | nonfinite=0 | time=356.58s (22.14 mix/s) | vram=46126 MiB
+Epoch 027/200 | step=26649 | lr=1.45e-04 | train_loss=-13.002 (SI-SDRi=13.000 dB) | valid=SKIP | best=9.128 | nonfinite=0 | time=357.02s (22.12 mix/s) | vram=46126 MiB
+Epoch 028/200 | step=27636 | lr=1.44e-04 | train_loss=-13.087 (SI-SDRi=13.089 dB) | valid=SKIP | best=9.128 | nonfinite=0 | time=356.89s (22.12 mix/s) | vram=46126 MiB
+Epoch 029/200 | step=28623 | lr=1.44e-04 | train_loss=-13.415 (SI-SDRi=13.415 dB) | valid=SKIP | best=9.128 | nonfinite=0 | time=357.19s (22.11 mix/s) | vram=46126 MiB
+Epoch 030/200 | step=29610 | lr=1.43e-04 | train_loss=-13.579 (SI-SDRi=13.580 dB) | valid_loss=-9.481 (SI-SDR=9.481, SI-SDRi=9.479 dB) | best=9.481 | nonfinite=0 | time=418.45s (22.11 mix/s) | vram=46126 MiB *BEST*
+Epoch 031/200 | step=30597 | lr=1.43e-04 | train_loss=-13.593 (SI-SDRi=13.592 dB) | valid=SKIP | best=9.481 | nonfinite=0 | time=357.16s (22.11 mix/s) | vram=46126 MiB
+Epoch 032/200 | step=31584 | lr=1.42e-04 | train_loss=-13.811 (SI-SDRi=13.811 dB) | valid=SKIP | best=9.481 | nonfinite=0 | time=356.16s (22.17 mix/s) | vram=46126 MiB
+Epoch 033/200 | step=32571 | lr=1.42e-04 | train_loss=-13.954 (SI-SDRi=13.953 dB) | valid=SKIP | best=9.481 | nonfinite=0 | time=356.99s (22.12 mix/s) | vram=46126 MiB
+Epoch 034/200 | step=33558 | lr=1.41e-04 | train_loss=-14.004 (SI-SDRi=14.004 dB) | valid=SKIP | best=9.481 | nonfinite=0 | time=356.27s (22.16 mix/s) | vram=46126 MiB
+Epoch 035/200 | step=34545 | lr=1.41e-04 | train_loss=-14.202 (SI-SDRi=14.201 dB) | valid_loss=-9.582 (SI-SDR=9.582, SI-SDRi=9.580 dB) | best=9.582 | nonfinite=0 | time=418.38s (22.1 mix/s) | vram=46126 MiB *BEST*
+Epoch 036/200 | step=35532 | lr=1.40e-04 | train_loss=-14.338 (SI-SDRi=14.338 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.54s (22.08 mix/s) | vram=46126 MiB
+Epoch 037/200 | step=36519 | lr=1.39e-04 | train_loss=-14.448 (SI-SDRi=14.449 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.04s (22.11 mix/s) | vram=46126 MiB
+Epoch 038/200 | step=37506 | lr=1.39e-04 | train_loss=-14.495 (SI-SDRi=14.496 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.32s (22.1 mix/s) | vram=46126 MiB
+Epoch 039/200 | step=38493 | lr=1.38e-04 | train_loss=-14.672 (SI-SDRi=14.675 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=356.68s (22.14 mix/s) | vram=46126 MiB
+Epoch 040/200 | step=39480 | lr=1.37e-04 | train_loss=-14.680 (SI-SDRi=14.681 dB) | valid_loss=-8.928 (SI-SDR=8.928, SI-SDRi=8.926 dB) | best=9.582 | nonfinite=0 | time=417.2s (22.18 mix/s) | vram=46126 MiB
+Epoch 041/200 | step=40467 | lr=1.37e-04 | train_loss=-14.783 (SI-SDRi=14.784 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=356.07s (22.18 mix/s) | vram=46126 MiB
+Epoch 042/200 | step=41454 | lr=1.36e-04 | train_loss=-14.881 (SI-SDRi=14.881 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.9s (22.06 mix/s) | vram=46126 MiB
+Epoch 043/200 | step=42441 | lr=1.35e-04 | train_loss=-14.911 (SI-SDRi=14.910 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=356.91s (22.12 mix/s) | vram=46126 MiB
+Epoch 044/200 | step=43428 | lr=1.35e-04 | train_loss=-14.924 (SI-SDRi=14.924 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=356.93s (22.12 mix/s) | vram=46126 MiB
+Epoch 045/200 | step=44415 | lr=1.34e-04 | train_loss=-14.850 (SI-SDRi=14.850 dB) | valid_loss=-8.300 (SI-SDR=8.300, SI-SDRi=8.298 dB) | best=9.582 | nonfinite=0 | time=417.95s (22.16 mix/s) | vram=46126 MiB
+Epoch 046/200 | step=45402 | lr=1.33e-04 | train_loss=-14.851 (SI-SDRi=14.850 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.08s (22.11 mix/s) | vram=46126 MiB
+Epoch 047/200 | step=46389 | lr=1.32e-04 | train_loss=-14.997 (SI-SDRi=14.997 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.09s (22.11 mix/s) | vram=46126 MiB
+Epoch 048/200 | step=47376 | lr=1.32e-04 | train_loss=-15.076 (SI-SDRi=15.076 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=357.55s (22.08 mix/s) | vram=46126 MiB
+Epoch 049/200 | step=48363 | lr=1.31e-04 | train_loss=-15.228 (SI-SDRi=15.227 dB) | valid=SKIP | best=9.582 | nonfinite=0 | time=356.78s (22.13 mix/s) | vram=46126 MiB
+Epoch 050/200 | step=49350 | lr=1.30e-04 | train_loss=-15.186 (SI-SDRi=15.186 dB) | valid_loss=-9.618 (SI-SDR=9.618, SI-SDRi=9.616 dB) | best=9.618 | nonfinite=0 | time=418.46s (22.1 mix/s) | vram=46126 MiB *BEST*
+Epoch 051/200 | step=50337 | lr=1.29e-04 | train_loss=-15.335 (SI-SDRi=15.335 dB) | valid=SKIP | best=9.618 | nonfinite=0 | time=357.33s (22.1 mix/s) | vram=46126 MiB
+Epoch 052/200 | step=51324 | lr=1.28e-04 | train_loss=-15.387 (SI-SDRi=15.387 dB) | valid=SKIP | best=9.618 | nonfinite=0 | time=357.34s (22.1 mix/s) | vram=46126 MiB
+Epoch 053/200 | step=52311 | lr=1.28e-04 | train_loss=-15.554 (SI-SDRi=15.555 dB) | valid=SKIP | best=9.618 | nonfinite=0 | time=356.64s (22.14 mix/s) | vram=46126 MiB
+Epoch 054/200 | step=53298 | lr=1.27e-04 | train_loss=-15.491 (SI-SDRi=15.491 dB) | valid=SKIP | best=9.618 | nonfinite=0 | time=357.23s (22.1 mix/s) | vram=46126 MiB
+Epoch 055/200 | step=54285 | lr=1.26e-04 | train_loss=-15.687 (SI-SDRi=15.686 dB) | valid_loss=-10.497 (SI-SDR=10.497, SI-SDRi=10.495 dB) | best=10.497 | nonfinite=0 | time=418.82s (22.09 mix/s) | vram=46126 MiB *BEST*
+Epoch 056/200 | step=55272 | lr=1.25e-04 | train_loss=-15.559 (SI-SDRi=15.562 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.4s (22.09 mix/s) | vram=46126 MiB
+Epoch 057/200 | step=56259 | lr=1.24e-04 | train_loss=-15.604 (SI-SDRi=15.604 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.01s (22.12 mix/s) | vram=46126 MiB
+Epoch 058/200 | step=57246 | lr=1.23e-04 | train_loss=-15.707 (SI-SDRi=15.708 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.7s (22.07 mix/s) | vram=46126 MiB
+Epoch 059/200 | step=58233 | lr=1.22e-04 | train_loss=-15.622 (SI-SDRi=15.624 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.21s (22.1 mix/s) | vram=46126 MiB
+Epoch 060/200 | step=59220 | lr=1.21e-04 | train_loss=-15.624 (SI-SDRi=15.624 dB) | valid_loss=-10.436 (SI-SDR=10.436, SI-SDRi=10.434 dB) | best=10.497 | nonfinite=0 | time=418.42s (22.11 mix/s) | vram=46126 MiB
+Epoch 061/200 | step=60207 | lr=1.20e-04 | train_loss=-15.744 (SI-SDRi=15.744 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.25s (22.16 mix/s) | vram=46126 MiB
+Epoch 062/200 | step=61194 | lr=1.19e-04 | train_loss=-15.815 (SI-SDRi=15.815 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.93s (22.12 mix/s) | vram=46126 MiB
+Epoch 063/200 | step=62181 | lr=1.19e-04 | train_loss=-15.939 (SI-SDRi=15.939 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.72s (22.07 mix/s) | vram=46126 MiB
+Epoch 064/200 | step=63168 | lr=1.18e-04 | train_loss=-16.001 (SI-SDRi=16.000 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.13s (22.11 mix/s) | vram=46126 MiB
+Epoch 065/200 | step=64155 | lr=1.17e-04 | train_loss=-16.010 (SI-SDRi=16.009 dB) | valid_loss=-9.922 (SI-SDR=9.922, SI-SDRi=9.920 dB) | best=10.497 | nonfinite=0 | time=418.69s (22.1 mix/s) | vram=46126 MiB
+Epoch 066/200 | step=65142 | lr=1.16e-04 | train_loss=-16.145 (SI-SDRi=16.146 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=358.37s (22.03 mix/s) | vram=46126 MiB
+Epoch 067/200 | step=66129 | lr=1.15e-04 | train_loss=-16.176 (SI-SDRi=16.177 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.42s (22.15 mix/s) | vram=46126 MiB
+Epoch 068/200 | step=67116 | lr=1.14e-04 | train_loss=-16.210 (SI-SDRi=16.209 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.12s (22.11 mix/s) | vram=46126 MiB
+Epoch 069/200 | step=68103 | lr=1.13e-04 | train_loss=-16.100 (SI-SDRi=16.099 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.71s (22.14 mix/s) | vram=46126 MiB
+Epoch 070/200 | step=69090 | lr=1.11e-04 | train_loss=-16.077 (SI-SDRi=16.077 dB) | valid_loss=-9.422 (SI-SDR=9.422, SI-SDRi=9.420 dB) | best=10.497 | nonfinite=0 | time=417.84s (22.15 mix/s) | vram=46126 MiB
+Epoch 071/200 | step=70077 | lr=1.10e-04 | train_loss=-16.139 (SI-SDRi=16.138 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.16s (22.11 mix/s) | vram=46126 MiB
+Epoch 072/200 | step=71064 | lr=1.09e-04 | train_loss=-16.085 (SI-SDRi=16.085 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.36s (22.16 mix/s) | vram=46126 MiB
+Epoch 073/200 | step=72051 | lr=1.08e-04 | train_loss=-16.208 (SI-SDRi=16.208 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.5s (22.09 mix/s) | vram=46126 MiB
+Epoch 074/200 | step=73038 | lr=1.07e-04 | train_loss=-16.174 (SI-SDRi=16.175 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.35s (22.1 mix/s) | vram=46126 MiB
+Epoch 075/200 | step=74025 | lr=1.06e-04 | train_loss=-16.208 (SI-SDRi=16.211 dB) | valid_loss=-9.155 (SI-SDR=9.155, SI-SDRi=9.153 dB) | best=10.497 | nonfinite=0 | time=417.73s (22.15 mix/s) | vram=46126 MiB
+Epoch 076/200 | step=75012 | lr=1.05e-04 | train_loss=-16.280 (SI-SDRi=16.279 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.29s (22.1 mix/s) | vram=46126 MiB
+Epoch 077/200 | step=75999 | lr=1.04e-04 | train_loss=-16.215 (SI-SDRi=16.216 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.09s (22.17 mix/s) | vram=46126 MiB
+Epoch 078/200 | step=76986 | lr=1.03e-04 | train_loss=-16.305 (SI-SDRi=16.304 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=358.01s (22.06 mix/s) | vram=46126 MiB
+Epoch 079/200 | step=77973 | lr=1.02e-04 | train_loss=-16.441 (SI-SDRi=16.440 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.29s (22.1 mix/s) | vram=46126 MiB
+Epoch 080/200 | step=78960 | lr=1.01e-04 | train_loss=-16.464 (SI-SDRi=16.464 dB) | valid_loss=-9.988 (SI-SDR=9.988, SI-SDRi=9.986 dB) | best=10.497 | nonfinite=0 | time=418.03s (22.13 mix/s) | vram=46126 MiB
+Epoch 081/200 | step=79947 | lr=9.96e-05 | train_loss=-16.496 (SI-SDRi=16.494 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=357.15s (22.11 mix/s) | vram=46126 MiB
+Epoch 082/200 | step=80934 | lr=9.85e-05 | train_loss=-16.453 (SI-SDRi=16.451 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.99s (22.12 mix/s) | vram=46126 MiB
+Epoch 083/200 | step=81921 | lr=9.73e-05 | train_loss=-16.517 (SI-SDRi=16.518 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.71s (22.14 mix/s) | vram=46126 MiB
+Epoch 084/200 | step=82908 | lr=9.62e-05 | train_loss=-16.599 (SI-SDRi=16.597 dB) | valid=SKIP | best=10.497 | nonfinite=0 | time=356.34s (22.16 mix/s) | vram=46126 MiB
+Epoch 085/200 | step=83895 | lr=9.51e-05 | train_loss=-16.549 (SI-SDRi=16.549 dB) | valid_loss=-10.993 (SI-SDR=10.993, SI-SDRi=10.991 dB) | best=10.993 | nonfinite=0 | time=418.57s (22.09 mix/s) | vram=46126 MiB *BEST*
+Epoch 086/200 | step=84882 | lr=9.39e-05 | train_loss=-16.584 (SI-SDRi=16.585 dB) | valid=SKIP | best=10.993 | nonfinite=0 | time=357.48s (22.09 mix/s) | vram=46126 MiB
+Epoch 087/200 | step=85869 | lr=9.28e-05 | train_loss=-16.658 (SI-SDRi=16.659 dB) | valid=SKIP | best=10.993 | nonfinite=0 | time=357.56s (22.08 mix/s) | vram=46126 MiB
+Epoch 088/200 | step=86856 | lr=9.16e-05 | train_loss=-16.667 (SI-SDRi=16.666 dB) | valid=SKIP | best=10.993 | nonfinite=0 | time=356.07s (22.18 mix/s) | vram=46126 MiB
+Epoch 089/200 | step=87843 | lr=9.05e-05 | train_loss=-16.739 (SI-SDRi=16.739 dB) | valid=SKIP | best=10.993 | nonfinite=0 | time=356.73s (22.13 mix/s) | vram=46126 MiB
+Epoch 090/200 | step=88830 | lr=8.93e-05 | train_loss=-16.804 (SI-SDRi=16.804 dB) | valid_loss=-11.018 (SI-SDR=11.018, SI-SDRi=11.016 dB) | best=11.018 | nonfinite=0 | time=417.71s (22.15 mix/s) | vram=46126 MiB *BEST*
+Epoch 091/200 | step=89817 | lr=8.81e-05 | train_loss=-16.802 (SI-SDRi=16.799 dB) | valid=SKIP | best=11.018 | nonfinite=0 | time=357.61s (22.08 mix/s) | vram=46126 MiB
+Epoch 092/200 | step=90804 | lr=8.70e-05 | train_loss=-16.858 (SI-SDRi=16.859 dB) | valid=SKIP | best=11.018 | nonfinite=0 | time=356.58s (22.14 mix/s) | vram=46126 MiB
+Epoch 093/200 | step=91791 | lr=8.58e-05 | train_loss=-16.908 (SI-SDRi=16.906 dB) | valid=SKIP | best=11.018 | nonfinite=0 | time=356.85s (22.13 mix/s) | vram=46126 MiB
+Epoch 094/200 | step=92778 | lr=8.46e-05 | train_loss=-16.916 (SI-SDRi=16.915 dB) | valid=SKIP | best=11.018 | nonfinite=0 | time=357.41s (22.09 mix/s) | vram=46126 MiB
+Epoch 095/200 | step=93765 | lr=8.34e-05 | train_loss=-16.916 (SI-SDRi=16.916 dB) | valid_loss=-11.697 (SI-SDR=11.697, SI-SDRi=11.695 dB) | best=11.697 | nonfinite=0 | time=418.17s (22.13 mix/s) | vram=46126 MiB *BEST*
+Epoch 096/200 | step=94752 | lr=8.23e-05 | train_loss=-16.903 (SI-SDRi=16.904 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.44s (22.15 mix/s) | vram=46126 MiB
+Epoch 097/200 | step=95739 | lr=8.11e-05 | train_loss=-16.966 (SI-SDRi=16.966 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.27s (22.16 mix/s) | vram=46126 MiB
+Epoch 098/200 | step=96726 | lr=7.99e-05 | train_loss=-17.030 (SI-SDRi=17.029 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.64s (22.14 mix/s) | vram=46126 MiB
+Epoch 099/200 | step=97713 | lr=7.87e-05 | train_loss=-17.090 (SI-SDRi=17.090 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.77s (22.13 mix/s) | vram=46126 MiB
+Epoch 100/200 | step=98700 | lr=7.75e-05 | train_loss=-17.086 (SI-SDRi=17.086 dB) | valid_loss=-11.232 (SI-SDR=11.232, SI-SDRi=11.230 dB) | best=11.697 | nonfinite=0 | time=418.16s (22.14 mix/s) | vram=46126 MiB
+Epoch 101/200 | step=99687 | lr=7.63e-05 | train_loss=-17.098 (SI-SDRi=17.097 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.11s (22.17 mix/s) | vram=46126 MiB
+Epoch 102/200 | step=100674 | lr=7.52e-05 | train_loss=-17.139 (SI-SDRi=17.139 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.66s (22.08 mix/s) | vram=46126 MiB
+Epoch 103/200 | step=101661 | lr=7.40e-05 | train_loss=-16.967 (SI-SDRi=16.968 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.91s (22.12 mix/s) | vram=46126 MiB
+Epoch 104/200 | step=102648 | lr=7.28e-05 | train_loss=-16.992 (SI-SDRi=16.992 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.11s (22.11 mix/s) | vram=46126 MiB
+Epoch 105/200 | step=103635 | lr=7.16e-05 | train_loss=-16.965 (SI-SDRi=16.964 dB) | valid_loss=-10.784 (SI-SDR=10.784, SI-SDRi=10.782 dB) | best=11.697 | nonfinite=0 | time=417.89s (22.16 mix/s) | vram=46126 MiB
+Epoch 106/200 | step=104622 | lr=7.04e-05 | train_loss=-16.916 (SI-SDRi=16.915 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.47s (22.15 mix/s) | vram=46126 MiB
+Epoch 107/200 | step=105609 | lr=6.92e-05 | train_loss=-16.943 (SI-SDRi=16.942 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.46s (22.09 mix/s) | vram=46126 MiB
+Epoch 108/200 | step=106596 | lr=6.81e-05 | train_loss=-17.041 (SI-SDRi=17.041 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.44s (22.15 mix/s) | vram=46126 MiB
+Epoch 109/200 | step=107583 | lr=6.69e-05 | train_loss=-17.073 (SI-SDRi=17.075 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.22s (22.1 mix/s) | vram=46126 MiB
+Epoch 110/200 | step=108570 | lr=6.57e-05 | train_loss=-17.132 (SI-SDRi=17.133 dB) | valid_loss=-10.968 (SI-SDR=10.968, SI-SDRi=10.966 dB) | best=11.697 | nonfinite=0 | time=418.1s (22.12 mix/s) | vram=46126 MiB
+Epoch 111/200 | step=109557 | lr=6.45e-05 | train_loss=-17.164 (SI-SDRi=17.163 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.08s (22.11 mix/s) | vram=46126 MiB
+Epoch 112/200 | step=110544 | lr=6.34e-05 | train_loss=-17.168 (SI-SDRi=17.168 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.27s (22.1 mix/s) | vram=46126 MiB
+Epoch 113/200 | step=111531 | lr=6.22e-05 | train_loss=-17.197 (SI-SDRi=17.198 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.8s (22.13 mix/s) | vram=46126 MiB
+Epoch 114/200 | step=112518 | lr=6.10e-05 | train_loss=-17.237 (SI-SDRi=17.237 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.88s (22.12 mix/s) | vram=46126 MiB
+Epoch 115/200 | step=113505 | lr=5.99e-05 | train_loss=-17.284 (SI-SDRi=17.282 dB) | valid_loss=-11.462 (SI-SDR=11.462, SI-SDRi=11.460 dB) | best=11.697 | nonfinite=0 | time=418.12s (22.14 mix/s) | vram=46126 MiB
+Epoch 116/200 | step=114492 | lr=5.87e-05 | train_loss=-17.260 (SI-SDRi=17.260 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.08s (22.11 mix/s) | vram=46126 MiB
+Epoch 117/200 | step=115479 | lr=5.76e-05 | train_loss=-17.339 (SI-SDRi=17.340 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.89s (22.12 mix/s) | vram=46126 MiB
+Epoch 118/200 | step=116466 | lr=5.64e-05 | train_loss=-17.370 (SI-SDRi=17.371 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.24s (22.1 mix/s) | vram=46126 MiB
+Epoch 119/200 | step=117453 | lr=5.53e-05 | train_loss=-17.396 (SI-SDRi=17.397 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.55s (22.15 mix/s) | vram=46126 MiB
+Epoch 120/200 | step=118440 | lr=5.42e-05 | train_loss=-17.299 (SI-SDRi=17.300 dB) | valid_loss=-11.379 (SI-SDR=11.379, SI-SDRi=11.377 dB) | best=11.697 | nonfinite=0 | time=417.92s (22.13 mix/s) | vram=46126 MiB
+Epoch 121/200 | step=119427 | lr=5.30e-05 | train_loss=-17.351 (SI-SDRi=17.351 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.0s (22.12 mix/s) | vram=46126 MiB
+Epoch 122/200 | step=120414 | lr=5.19e-05 | train_loss=-17.388 (SI-SDRi=17.388 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=356.13s (22.17 mix/s) | vram=46126 MiB
+Epoch 123/200 | step=121401 | lr=5.08e-05 | train_loss=-17.396 (SI-SDRi=17.394 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.06s (22.11 mix/s) | vram=46126 MiB
+Epoch 124/200 | step=122388 | lr=4.97e-05 | train_loss=-17.434 (SI-SDRi=17.432 dB) | valid=SKIP | best=11.697 | nonfinite=0 | time=357.2s (22.11 mix/s) | vram=46126 MiB
+Epoch 125/200 | step=123375 | lr=4.86e-05 | train_loss=-17.440 (SI-SDRi=17.439 dB) | valid_loss=-11.805 (SI-SDR=11.805, SI-SDRi=11.803 dB) | best=11.805 | nonfinite=0 | time=417.99s (22.12 mix/s) | vram=46126 MiB *BEST*
+Epoch 126/200 | step=124362 | lr=4.75e-05 | train_loss=-17.475 (SI-SDRi=17.476 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=356.73s (22.13 mix/s) | vram=46126 MiB
+Epoch 127/200 | step=125349 | lr=4.64e-05 | train_loss=-17.515 (SI-SDRi=17.513 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=356.72s (22.13 mix/s) | vram=46126 MiB
+Epoch 128/200 | step=126336 | lr=4.53e-05 | train_loss=-17.542 (SI-SDRi=17.542 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=357.5s (22.09 mix/s) | vram=46126 MiB
+Epoch 129/200 | step=127323 | lr=4.42e-05 | train_loss=-17.574 (SI-SDRi=17.574 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=357.11s (22.11 mix/s) | vram=46126 MiB
+Epoch 130/200 | step=128310 | lr=4.32e-05 | train_loss=-17.576 (SI-SDRi=17.576 dB) | valid_loss=-11.643 (SI-SDR=11.643, SI-SDRi=11.641 dB) | best=11.805 | nonfinite=0 | time=418.54s (22.1 mix/s) | vram=46126 MiB
+Epoch 131/200 | step=129297 | lr=4.21e-05 | train_loss=-17.568 (SI-SDRi=17.569 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=356.45s (22.15 mix/s) | vram=46126 MiB
+Epoch 132/200 | step=130284 | lr=4.10e-05 | train_loss=-17.600 (SI-SDRi=17.598 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=356.8s (22.13 mix/s) | vram=46126 MiB
+Epoch 133/200 | step=131271 | lr=4.00e-05 | train_loss=-17.610 (SI-SDRi=17.609 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=357.78s (22.07 mix/s) | vram=46126 MiB
+Epoch 134/200 | step=132258 | lr=3.90e-05 | train_loss=-17.579 (SI-SDRi=17.577 dB) | valid=SKIP | best=11.805 | nonfinite=0 | time=357.15s (22.11 mix/s) | vram=46126 MiB
+Epoch 135/200 | step=133245 | lr=3.79e-05 | train_loss=-17.621 (SI-SDRi=17.622 dB) | valid_loss=-11.971 (SI-SDR=11.971, SI-SDRi=11.969 dB) | best=11.971 | nonfinite=0 | time=418.74s (22.09 mix/s) | vram=46126 MiB *BEST*
+Epoch 136/200 | step=134232 | lr=3.69e-05 | train_loss=-17.636 (SI-SDRi=17.636 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=356.5s (22.15 mix/s) | vram=46126 MiB
+Epoch 137/200 | step=135219 | lr=3.59e-05 | train_loss=-17.644 (SI-SDRi=17.645 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=356.09s (22.17 mix/s) | vram=46126 MiB
+Epoch 138/200 | step=136206 | lr=3.49e-05 | train_loss=-17.660 (SI-SDRi=17.661 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=357.55s (22.08 mix/s) | vram=46126 MiB
+Epoch 139/200 | step=137193 | lr=3.39e-05 | train_loss=-17.708 (SI-SDRi=17.707 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=356.66s (22.14 mix/s) | vram=46126 MiB
+Epoch 140/200 | step=138180 | lr=3.30e-05 | train_loss=-17.720 (SI-SDRi=17.720 dB) | valid_loss=-11.835 (SI-SDR=11.835, SI-SDRi=11.833 dB) | best=11.971 | nonfinite=0 | time=418.23s (22.14 mix/s) | vram=46126 MiB
+Epoch 141/200 | step=139167 | lr=3.20e-05 | train_loss=-17.723 (SI-SDRi=17.724 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=357.34s (22.1 mix/s) | vram=46126 MiB
+Epoch 142/200 | step=140154 | lr=3.11e-05 | train_loss=-17.748 (SI-SDRi=17.749 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=356.65s (22.14 mix/s) | vram=46126 MiB
+Epoch 143/200 | step=141141 | lr=3.01e-05 | train_loss=-17.770 (SI-SDRi=17.770 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=356.96s (22.12 mix/s) | vram=46126 MiB
+Epoch 144/200 | step=142128 | lr=2.92e-05 | train_loss=-17.793 (SI-SDRi=17.793 dB) | valid=SKIP | best=11.971 | nonfinite=0 | time=357.12s (22.11 mix/s) | vram=46126 MiB
+Epoch 145/200 | step=143115 | lr=2.83e-05 | train_loss=-17.776 (SI-SDRi=17.776 dB) | valid_loss=-12.045 (SI-SDR=12.045, SI-SDRi=12.043 dB) | best=12.045 | nonfinite=0 | time=418.33s (22.11 mix/s) | vram=46126 MiB *BEST*
+Epoch 146/200 | step=144102 | lr=2.74e-05 | train_loss=-17.789 (SI-SDRi=17.789 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=356.2s (22.17 mix/s) | vram=46126 MiB
+Epoch 147/200 | step=145089 | lr=2.65e-05 | train_loss=-17.828 (SI-SDRi=17.827 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=357.61s (22.08 mix/s) | vram=46126 MiB
+Epoch 148/200 | step=146076 | lr=2.56e-05 | train_loss=-17.851 (SI-SDRi=17.853 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=357.24s (22.1 mix/s) | vram=46126 MiB
+Epoch 149/200 | step=147063 | lr=2.47e-05 | train_loss=-17.864 (SI-SDRi=17.865 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=357.42s (22.09 mix/s) | vram=46126 MiB
+Epoch 150/200 | step=148050 | lr=2.39e-05 | train_loss=-17.872 (SI-SDRi=17.872 dB) | valid_loss=-11.972 (SI-SDR=11.972, SI-SDRi=11.970 dB) | best=12.045 | nonfinite=0 | time=418.0s (22.13 mix/s) | vram=46126 MiB
+Epoch 151/200 | step=149037 | lr=2.30e-05 | train_loss=-17.872 (SI-SDRi=17.872 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=357.17s (22.11 mix/s) | vram=46126 MiB
+Epoch 152/200 | step=150024 | lr=2.22e-05 | train_loss=-17.902 (SI-SDRi=17.903 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=357.37s (22.1 mix/s) | vram=46126 MiB
+Epoch 153/200 | step=151011 | lr=2.14e-05 | train_loss=-17.901 (SI-SDRi=17.900 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=356.97s (22.12 mix/s) | vram=46126 MiB
+Epoch 154/200 | step=151998 | lr=2.06e-05 | train_loss=-17.904 (SI-SDRi=17.906 dB) | valid=SKIP | best=12.045 | nonfinite=0 | time=356.92s (22.12 mix/s) | vram=46126 MiB
+Epoch 155/200 | step=152985 | lr=1.98e-05 | train_loss=-17.930 (SI-SDRi=17.929 dB) | valid_loss=-12.070 (SI-SDR=12.070, SI-SDRi=12.068 dB) | best=12.070 | nonfinite=0 | time=418.61s (22.1 mix/s) | vram=46126 MiB *BEST*
+Epoch 156/200 | step=153972 | lr=1.90e-05 | train_loss=-17.921 (SI-SDRi=17.921 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.57s (22.08 mix/s) | vram=46126 MiB
+Epoch 157/200 | step=154959 | lr=1.83e-05 | train_loss=-17.922 (SI-SDRi=17.921 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.48s (22.09 mix/s) | vram=46126 MiB
+Epoch 158/200 | step=155946 | lr=1.75e-05 | train_loss=-17.952 (SI-SDRi=17.950 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.4s (22.09 mix/s) | vram=46126 MiB
+Epoch 159/200 | step=156933 | lr=1.68e-05 | train_loss=-17.950 (SI-SDRi=17.949 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.03s (22.12 mix/s) | vram=46126 MiB
+Epoch 160/200 | step=157920 | lr=1.61e-05 | train_loss=-17.956 (SI-SDRi=17.956 dB) | valid_loss=-11.777 (SI-SDR=11.777, SI-SDRi=11.775 dB) | best=12.070 | nonfinite=0 | time=418.73s (22.09 mix/s) | vram=46126 MiB
+Epoch 161/200 | step=158907 | lr=1.54e-05 | train_loss=-17.975 (SI-SDRi=17.976 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.63s (22.14 mix/s) | vram=46126 MiB
+Epoch 162/200 | step=159894 | lr=1.47e-05 | train_loss=-17.963 (SI-SDRi=17.961 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.7s (22.14 mix/s) | vram=46126 MiB
+Epoch 163/200 | step=160881 | lr=1.41e-05 | train_loss=-17.980 (SI-SDRi=17.979 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.86s (22.13 mix/s) | vram=46126 MiB
+Epoch 164/200 | step=161868 | lr=1.34e-05 | train_loss=-17.997 (SI-SDRi=17.995 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.43s (22.09 mix/s) | vram=46126 MiB
+Epoch 165/200 | step=162855 | lr=1.28e-05 | train_loss=-17.971 (SI-SDRi=17.970 dB) | valid_loss=-11.767 (SI-SDR=11.767, SI-SDRi=11.765 dB) | best=12.070 | nonfinite=0 | time=419.04s (22.1 mix/s) | vram=46126 MiB
+Epoch 166/200 | step=163842 | lr=1.21e-05 | train_loss=-17.992 (SI-SDRi=17.992 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.54s (22.08 mix/s) | vram=46126 MiB
+Epoch 167/200 | step=164829 | lr=1.15e-05 | train_loss=-17.990 (SI-SDRi=17.991 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.79s (22.07 mix/s) | vram=46126 MiB
+Epoch 168/200 | step=165816 | lr=1.10e-05 | train_loss=-18.004 (SI-SDRi=18.001 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.53s (22.08 mix/s) | vram=46126 MiB
+Epoch 169/200 | step=166803 | lr=1.04e-05 | train_loss=-18.015 (SI-SDRi=18.017 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.43s (22.15 mix/s) | vram=46126 MiB
+Epoch 170/200 | step=167790 | lr=9.84e-06 | train_loss=-18.026 (SI-SDRi=18.025 dB) | valid_loss=-11.931 (SI-SDR=11.931, SI-SDRi=11.929 dB) | best=12.070 | nonfinite=0 | time=419.01s (22.08 mix/s) | vram=46126 MiB
+Epoch 171/200 | step=168777 | lr=9.30e-06 | train_loss=-18.037 (SI-SDRi=18.035 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.26s (22.1 mix/s) | vram=46126 MiB
+Epoch 172/200 | step=169764 | lr=8.78e-06 | train_loss=-18.037 (SI-SDRi=18.038 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.47s (22.15 mix/s) | vram=46126 MiB
+Epoch 173/200 | step=170751 | lr=8.28e-06 | train_loss=-18.040 (SI-SDRi=18.041 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.22s (22.1 mix/s) | vram=46126 MiB
+Epoch 174/200 | step=171738 | lr=7.79e-06 | train_loss=-18.047 (SI-SDRi=18.046 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.87s (22.13 mix/s) | vram=46126 MiB
+Epoch 175/200 | step=172725 | lr=7.32e-06 | train_loss=-18.046 (SI-SDRi=18.045 dB) | valid_loss=-11.848 (SI-SDR=11.848, SI-SDRi=11.846 dB) | best=12.070 | nonfinite=0 | time=418.63s (22.09 mix/s) | vram=46126 MiB
+Epoch 176/200 | step=173712 | lr=6.87e-06 | train_loss=-18.047 (SI-SDRi=18.047 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.55s (22.15 mix/s) | vram=46126 MiB
+Epoch 177/200 | step=174699 | lr=6.44e-06 | train_loss=-18.063 (SI-SDRi=18.065 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.27s (22.1 mix/s) | vram=46126 MiB
+Epoch 178/200 | step=175686 | lr=6.02e-06 | train_loss=-18.060 (SI-SDRi=18.060 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.06s (22.11 mix/s) | vram=46126 MiB
+Epoch 179/200 | step=176673 | lr=5.62e-06 | train_loss=-18.064 (SI-SDRi=18.063 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.1s (22.11 mix/s) | vram=46126 MiB
+Epoch 180/200 | step=177660 | lr=5.24e-06 | train_loss=-18.076 (SI-SDRi=18.075 dB) | valid_loss=-11.912 (SI-SDR=11.912, SI-SDRi=11.910 dB) | best=12.070 | nonfinite=0 | time=419.09s (22.09 mix/s) | vram=46126 MiB
+Epoch 181/200 | step=178647 | lr=4.88e-06 | train_loss=-18.065 (SI-SDRi=18.065 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.42s (22.09 mix/s) | vram=46126 MiB
+Epoch 182/200 | step=179634 | lr=4.54e-06 | train_loss=-18.090 (SI-SDRi=18.090 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.42s (22.09 mix/s) | vram=46126 MiB
+Epoch 183/200 | step=180621 | lr=4.21e-06 | train_loss=-18.086 (SI-SDRi=18.087 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=358.08s (22.05 mix/s) | vram=46126 MiB
+Epoch 184/200 | step=181608 | lr=3.90e-06 | train_loss=-18.078 (SI-SDRi=18.079 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.91s (22.12 mix/s) | vram=46126 MiB
+Epoch 185/200 | step=182595 | lr=3.61e-06 | train_loss=-18.094 (SI-SDRi=18.094 dB) | valid_loss=-11.958 (SI-SDR=11.958, SI-SDRi=11.956 dB) | best=12.070 | nonfinite=0 | time=418.82s (22.1 mix/s) | vram=46126 MiB
+Epoch 186/200 | step=183582 | lr=3.34e-06 | train_loss=-18.089 (SI-SDRi=18.090 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.92s (22.12 mix/s) | vram=46126 MiB
+Epoch 187/200 | step=184569 | lr=3.09e-06 | train_loss=-18.091 (SI-SDRi=18.091 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.21s (22.17 mix/s) | vram=46126 MiB
+Epoch 188/200 | step=185556 | lr=2.86e-06 | train_loss=-18.095 (SI-SDRi=18.097 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.08s (22.11 mix/s) | vram=46126 MiB
+Epoch 189/200 | step=186543 | lr=2.64e-06 | train_loss=-18.094 (SI-SDRi=18.094 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.62s (22.08 mix/s) | vram=46126 MiB
+Epoch 190/200 | step=187530 | lr=2.44e-06 | train_loss=-18.099 (SI-SDRi=18.098 dB) | valid_loss=-11.894 (SI-SDR=11.894, SI-SDRi=11.892 dB) | best=12.070 | nonfinite=0 | time=418.21s (22.11 mix/s) | vram=46126 MiB
+Epoch 191/200 | step=188517 | lr=2.26e-06 | train_loss=-18.113 (SI-SDRi=18.114 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.69s (22.07 mix/s) | vram=46126 MiB
+Epoch 192/200 | step=189504 | lr=2.10e-06 | train_loss=-18.100 (SI-SDRi=18.100 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.24s (22.1 mix/s) | vram=46126 MiB
+Epoch 193/200 | step=190491 | lr=1.96e-06 | train_loss=-18.106 (SI-SDRi=18.107 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.91s (22.12 mix/s) | vram=46126 MiB
+Epoch 194/200 | step=191478 | lr=1.84e-06 | train_loss=-18.104 (SI-SDRi=18.104 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.86s (22.13 mix/s) | vram=46126 MiB
+Epoch 195/200 | step=192465 | lr=1.74e-06 | train_loss=-18.107 (SI-SDRi=18.106 dB) | valid_loss=-11.926 (SI-SDR=11.926, SI-SDRi=11.924 dB) | best=12.070 | nonfinite=0 | time=418.59s (22.12 mix/s) | vram=46126 MiB
+Epoch 196/200 | step=193452 | lr=1.65e-06 | train_loss=-18.106 (SI-SDRi=18.107 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.71s (22.07 mix/s) | vram=46126 MiB
+Epoch 197/200 | step=194439 | lr=1.58e-06 | train_loss=-18.107 (SI-SDRi=18.107 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=356.69s (22.14 mix/s) | vram=46126 MiB
+Epoch 198/200 | step=195426 | lr=1.54e-06 | train_loss=-18.103 (SI-SDRi=18.104 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.74s (22.07 mix/s) | vram=46126 MiB
+Epoch 199/200 | step=196413 | lr=1.51e-06 | train_loss=-18.116 (SI-SDRi=18.116 dB) | valid=SKIP | best=12.070 | nonfinite=0 | time=357.04s (22.12 mix/s) | vram=46126 MiB
+Epoch 200/200 | step=197400 | lr=1.50e-06 | train_loss=-18.111 (SI-SDRi=18.112 dB) | valid_loss=-11.931 (SI-SDR=11.931, SI-SDRi=11.929 dB) | best=12.070 | nonfinite=0 | time=419.08s (22.09 mix/s) | vram=46126 MiB

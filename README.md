@@ -1,0 +1,131 @@
+# BM_CMS — DNU-ViSpeech (`DNU-2Mix`) Speech Separation Benchmark
+
+Fair, controlled, reproducible 200-epoch benchmark of unmodified monaural 2-speaker speech separation architectures (**SepFormer**, **Mamba-TasNet Size S**, **Conv-TasNet**, and **Mamba-TasNet Size S with Learnable Bidirectional Alpha**) on **DNU-2Mix** (`8 kHz`, `mode=min`, `mix_clean`, LibriMix-identical pairing & LUFS mixing).
+
+<p align="center">
+  <img src="assets/architecture_overview.png" width="92%" alt="DNU-2Mix Benchmark Overview"/>
+</p>
+
+---
+
+## 1. Benchmark Results — `DNU-2Mix (3.0s–10.0s, Full-Length, FP32 Test Eval)`
+
+All completed models below were trained **from scratch for 200 epochs** at **full utterance length** (`random_crop_train: false`, `limit_training_signal_len: false`, `dynamic_mixing: false`) on NVIDIA RTX PRO 6000 Blackwell (`96 GB`, `bf16` training with FP32 PIT SI-SNR loss) and evaluated strictly in **`fp32`** on all **`3,000` held-out test mixtures** (`dnu2mix_tt.csv`, speakers `023–026`, `5.4095 hours`), exporting identical 15-sample manifests.
+
+| Model | Params | Train Batch (`eff_bs`) | Best Valid SI-SDR (Epoch) | Test SI-SDR Mean / Med (dB) | Test SI-SDRi Mean / Med (dB) | Test SDR Mean / Med (dB) | Test SDRi Mean / Med (dB) | `% ≥ 10 dB` | Latency (`ms/utt`) | Speedup (`×RT`) | Eval VRAM (`MiB`) | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SepFormer Vanilla** | `25,679,361` | `8` (`8`) | **12.0697** *(Ep 155)* | **10.8395 / 11.8671** | **10.8382 / 11.8621** | **11.6184 / 12.3874** | **11.5063 / 12.2704** | **67.13%** | `29.749` | `218.20×` | `769.8` | **Completed** |
+| **Mamba-TasNet Size S** | `7,926,528` | `16` (`16`) | `10.3035` *(Ep 60)* | `9.1138 / 10.1038` | `9.1125 / 10.1011` | `9.8762 / 10.6486` | `9.7641 / 10.5229` | `51.53%` | **`14.113`** | **`459.95×`** | **`407.1`** | **Completed** |
+| **Mamba-TasNet S (Alpha)** | `7,926,544` | `16` (`16`) | — | — | — | — | — | — | — | — | — | Training *(Ep 150+/200)* |
+| **Conv-TasNet** | `3,475,121` | `2×2 GPU × ga=6` (`24`) | — | — | — | — | — | — | — | — | — | Training *(A30s)* |
+
+> **Key Takeaways (`3.0s–10.0s`):**
+> - **Separation Quality:** Unmodified **SepFormer** leads **Mamba-TasNet Size S** by **`+1.7257 dB` mean SI-SDR** (`10.8395` vs. `9.1138 dB`) and **`+1.7633 dB` median SI-SDR** (`11.8671` vs. `10.1038 dB`), with **`67.13%`** vs. **`51.53%`** of test mixtures exceeding `10 dB` SI-SDR.
+> - **Efficiency:** **Mamba-TasNet Size S** uses **`3.24×` fewer parameters** (`7.93M` vs. `25.68M`), runs **`2.11×` faster** at FP32 inference (`14.11 ms/utt`, `459.95× realtime` vs. `29.75 ms/utt`, `218.20×`), and peaks at **`407.1 MiB`** VRAM (`1.89×` smaller footprint).
+
+### Secondary Experiment Queue: `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`
+- Following completion of the `3.0s–10.0s` benchmark, a controlled follow-up track with **`3.0s <= dur <= 8.0s`** and **per-epoch validation (`eval_every_epochs: 1`)** is queued for unmodified **Mamba-TasNet Size S** (`dnu-mamba-8s`), **SepFormer Vanilla**, and **Conv-TasNet** under separate data/run directories.
+
+---
+
+## 2. Quantitative Visualizations (300 DPI, Generated from Verified Logs & CSVs)
+
+All figures below are generated deterministically by [`scripts/generate_plots.py`](scripts/generate_plots.py) directly from `metrics.jsonl`, `test_metrics.json`, and `test_results.csv`.
+
+<p align="center">
+  <img src="assets/figures/dnu2mix_3_10s_training_curves.png" width="95%" alt="200-Epoch Training and Validation Curves"/>
+</p>
+
+<p align="center">
+  <img src="assets/figures/dnu2mix_3_10s_test_comparison.png" width="95%" alt="FP32 Test Quality vs Efficiency Summary"/>
+</p>
+
+<p align="center">
+  <img src="assets/figures/dnu2mix_3_10s_test_distributions.png" width="95%" alt="Sample-Level SI-SDR Distribution and Empirical CDF"/>
+</p>
+
+---
+
+## 3. Dataset Protocol — `DNU-2Mix (3.0s–10.0s, 8 kHz, min, mix_clean)`
+
+Generated via [`dataset/scripts/generate_dnu2mix.sh`](dataset/scripts/generate_dnu2mix.sh) following LibriMix conventions (`random.seed(72)`, speaker-disjoint partitions, `pyloudnorm` integrated LUFS ∈ `[-33, -25] dB`, `scipy.signal.resample_poly`, PCM-16 linearity verified in [`dataset/dnu2mix_3_10s/dnu2mix_audit.json`](dataset/dnu2mix_3_10s/dnu2mix_audit.json)):
+
+| Split | Speakers (Disjoint) | Mixtures | Total Hours | Min Dur (s) | Median Dur (s) | Max Dur (s) | Input SNR Mean ± Std (dB) | Max PCM-16 Linearity Err |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`train`** | `18` (`001–018`) | `7,900` | `15.0479 h` | `3.2131` | `6.5494` | `9.9840` | `0.0226 ± 3.5329` | `3.1 × 10^-5` |
+| **`dev`** | `4` (`019–022`) | `3,000` | `6.3477 h` | `4.5410` | `7.6800` | `9.9410` | `-0.0993 ± 3.3536` | `3.1 × 10^-5` |
+| **`test`** | `4` (`023–026`) | `3,000` | `5.4095 h` | `3.4004` | `6.3347` | `9.8402` | `0.0281 ± 3.2617` | `3.1 × 10^-5` |
+
+---
+
+## 4. Model Architectures & Training Configurations
+
+<p align="center">
+  <img src="assets/architecture_mamba_tasnet_s.png" width="48%" alt="Mamba-TasNet Size S Architecture"/>
+  <img src="assets/architecture_sepformer.png" width="48%" alt="SepFormer Vanilla Architecture"/>
+</p>
+
+<details>
+<summary>Verified Training Hyperparameters & Environment Controls (<code>resolved_config.yaml</code>)</summary>
+
+| Parameter | **SepFormer Vanilla** | **Mamba-TasNet Size S** |
+| :--- | :---: | :---: |
+| **Resolved Config** | [`resolved_config.yaml`](experiments/dnu2mix_3_10s/sepformer/resolved_config.yaml) | [`resolved_config.yaml`](experiments/dnu2mix_3_10s/mamba_tasnet_s/resolved_config.yaml) |
+| **Parameters (`total`)** | `25,679,361` | `7,926,528` |
+| **Encoder / Decoder** | `N=256, L=16, stride=8` | `N=256, L=16, stride=8` |
+| **MaskNet Core** | `2` Dual-Path layers (`K=250`, `8` intra + `8` inter Transformer blocks, `nhead=8`, `d_ffn=1024`, fast SDPA) | `16` Bidirectional Mamba layers (`d_model=256`, `d_state=16`, `expand=2`, `d_conv=4`, `rms_norm=true`, `0.5/0.5` fwd/bwd) |
+| **Length & Cropping** | Full utterance length (`3.2s–9.98s`), `random_crop_train: false`, `limit_training_signal_len: false` | Full utterance length (`3.2s–9.98s`), `random_crop_train: false`, `limit_training_signal_len: false` |
+| **Augmentation** | GPU `SpeedPerturb(speeds=[95, 100, 105])`, fixed mixtures (`dynamic_mixing: false`) | GPU `SpeedPerturb(speeds=[95, 100, 105])`, fixed mixtures (`dynamic_mixing: false`) |
+| **Precision & Loss** | `bf16` autocast + **FP32 PIT SI-SNR loss**, `clip_grad_norm: 5.0` | `bf16` autocast + **FP32 PIT SI-SNR loss**, `clip_grad_norm: 5.0` |
+| **Optimizer & Schedule** | Adam (`lr=1.5e-4`, `3`-ep warmup, cosine decay to `1%`) | Adam (`lr=2.5e-4`, `3`-ep warmup, cosine decay to `1%`) |
+| **Batch / Epochs / Seed** | `batch_size=8`, `200` epochs, `seed=1234`, `eval_every_epochs=5` | `batch_size=16`, `200` epochs, `seed=1234`, `eval_every_epochs=5` |
+| **CuDNN / Memory Controls** | `cudnn.benchmark=False`, length-bucketed batching, `expandable_segments:True` | `cudnn.benchmark=False`, length-bucketed batching, `expandable_segments:True` |
+
+</details>
+
+---
+
+## 5. Pretrained Checkpoints & Matched Audio Samples (GitHub Releases)
+
+Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` shares the exact same 15 test mixture IDs across models) are published via GitHub Releases:
+
+| Model | Release Tag | Checkpoint (`best.pt`) | Audio Samples (`15` mixtures) | Details |
+| :--- | :--- | :--- | :--- | :--- |
+| **SepFormer Vanilla** | [`v1.0-dnu2mix-3-10s-sepformer`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-sepformer) | [`sepformer_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_best.pt) (`304.2 MiB`) | [`sepformer_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/sepformer/CHECKPOINT.md) |
+| **Mamba-TasNet Size S** | [`v1.0-dnu2mix-3-10s-mamba-s`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-mamba-s) | [`mambatasnet_s_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_best.pt) (`91.1 MiB`) | [`mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/mamba_tasnet_s/CHECKPOINT.md) |
+
+---
+
+## 6. Repository Structure
+
+```text
+BM_CMS/
+├── README.md
+├── assets/
+│   ├── architecture_{overview,conv_tasnet,mamba_tasnet_s,sepformer}.png
+│   └── figures/
+│       ├── dnu2mix_3_10s_training_curves.png
+│       ├── dnu2mix_3_10s_test_comparison.png
+│       └── dnu2mix_3_10s_test_distributions.png
+├── dataset/
+│   ├── dnu2mix_3_10s/dnu2mix_audit.json
+│   └── scripts/{generate_dnu2mix.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py}
+├── experiments/
+│   └── dnu2mix_3_10s/
+│       ├── mamba_tasnet_s/
+│       │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json, gpu_benchmark.json
+│       │   ├── metrics.jsonl, train_log.txt
+│       │   └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
+│       └── sepformer/
+│           ├── CHECKPOINT.md, resolved_config.yaml, gpu_benchmark_10s.json
+│           ├── metrics.jsonl, train_log.txt
+│           └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
+└── scripts/
+    └── generate_plots.py
+```
+
+### Re-generating Figures
+
+```bash
+uv run --with matplotlib --with numpy python scripts/generate_plots.py
+```

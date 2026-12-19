@@ -1,0 +1,91 @@
+{
+  "dataset_name": "DNU-2Mix",
+  "protocol": "LibriMix exact pairing + pyloudnorm LUFS [-33, -25] + mode=min + resample_poly",
+  "n_src": 2,
+  "freqs": [
+    "8k"
+  ],
+  "modes": [
+    "min"
+  ],
+  "types": [
+    "mix_clean"
+  ],
+  "splits": {
+    "train": {
+      "sb_csv": "/content/data/DNU-2Mix/wav8k/min/metadata/dnu2mix_tr.csv",
+      "num_mixtures": 7900,
+      "num_speakers": 18,
+      "speakers": [
+        "speaker001",
+        "speaker002",
+        "speaker003",
+        "speaker004",
+        "speaker005",
+        "speaker006",
+        "speaker007",
+        "speaker008",
+        "speaker009",
+        "speaker010",
+        "speaker011",
+        "speaker012",
+        "speaker013",
+        "speaker014",
+        "speaker015",
+        "speaker016",
+        "speaker017",
+        "speaker018"
+      ],
+      "total_hours": 15.0479,
+      "min_dur_s": 3.2131,
+      "median_dur_s": 6.5494,
+      "max_dur_s": 9.984,
+      "snr_mean_db": 0.0226,
+      "snr_std_db": 3.5329,
+      "max_linearity_err_pcm16": 3.1e-05,
+      "max_peak_amp": 0.968067,
+      "min_source_rms": 0.012321
+    },
+    "dev": {
+      "sb_csv": "/content/data/DNU-2Mix/wav8k/min/metadata/dnu2mix_cv.csv",
+      "num_mixtures": 3000,
+      "num_speakers": 4,
+      "speakers": [
+        "speaker019",
+        "speaker020",
+        "speaker021",
+        "speaker022"
+      ],
+      "total_hours": 6.3477,
+      "min_dur_s": 4.541,
+      "median_dur_s": 7.68,
+      "max_dur_s": 9.941,
+      "snr_mean_db": -0.0993,
+      "snr_std_db": 3.3536,
+      "max_linearity_err_pcm16": 3.1e-05,
+      "max_peak_amp": 0.948752,
+      "min_source_rms": 0.019804
+    },
+    "test": {
+      "sb_csv": "/content/data/DNU-2Mix/wav8k/min/metadata/dnu2mix_tt.csv",
+      "num_mixtures": 3000,
+      "num_speakers": 4,
+      "speakers": [
+        "speaker023",
+        "speaker024",
+        "speaker025",
+        "speaker026"
+      ],
+      "total_hours": 5.4095,
+      "min_dur_s": 3.4004,
+      "median_dur_s": 6.3347,
+      "max_dur_s": 9.8402,
+      "snr_mean_db": 0.0281,
+      "snr_std_db": 3.2617,
+      "max_linearity_err_pcm16": 3.1e-05,
+      "max_peak_amp": 0.936995,
+      "min_source_rms": 0.0164
+    }
+  },
+  "speaker_disjoint_verified": true
+}

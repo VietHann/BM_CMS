@@ -1,0 +1,49 @@
+{
+  "params": {
+    "encoder": 4096,
+    "masknet": 25671169,
+    "decoder": 4096,
+    "total": 25679361
+  },
+  "worst_10_53s": {
+    "8": {
+      "bs": 8,
+      "sig_len": 84210,
+      "peak_vram_mib": 46128.6,
+      "nonfinite": 0,
+      "step_sec": 0.5466,
+      "mix_per_sec": 14.635,
+      "est_min_per_epoch": 9.0
+    },
+    "12": {
+      "bs": 12,
+      "sig_len": 84210,
+      "peak_vram_mib": 68981.5,
+      "nonfinite": 0,
+      "step_sec": 0.8512,
+      "mix_per_sec": 14.098,
+      "est_min_per_epoch": 9.34
+    }
+  },
+  "mean_6_86s": {
+    "8": {
+      "bs": 8,
+      "sig_len": 54858,
+      "peak_vram_mib": 30221.4,
+      "nonfinite": 0,
+      "step_sec": 0.3481,
+      "mix_per_sec": 22.982,
+      "est_min_per_epoch": 5.73
+    },
+    "12": {
+      "bs": 12,
+      "sig_len": 54858,
+      "peak_vram_mib": 45056.3,
+      "nonfinite": 0,
+      "step_sec": 0.5348,
+      "mix_per_sec": 22.437,
+      "est_min_per_epoch": 5.87
+    }
+  },
+  "chosen_bs": 8
+}

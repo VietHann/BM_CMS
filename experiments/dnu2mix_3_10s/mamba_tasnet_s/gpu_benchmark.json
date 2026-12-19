@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "model": "Mamba-TasNet Size S",
+  "params_total": 7926528,
+  "vram_tests_10p53s": [
+    {
+      "bs": 16,
+      "oom": false,
+      "cur_t": 84211,
+      "peak_vram_mib": 25622.0,
+      "params_total": 7926528,
+      "nonfinite": 0
+    },
+    {
+      "bs": 12,
+      "oom": false,
+      "cur_t": 84211,
+      "peak_vram_mib": 19298.0,
+      "params_total": 7926528,
+      "nonfinite": 0
+    },
+    {
+      "bs": 8,
+      "oom": false,
+      "cur_t": 84211,
+      "peak_vram_mib": 12877.5,
+      "params_total": 7926528,
+      "nonfinite": 0
+    }
+  ],
+  "chosen_bs": 16,
+  "grad_accum_steps": 1,
+  "mean_6p86s_timing": {
+    "oom": false,
+    "mean_step_ms": 460.7,
+    "peak_vram_mib_6p86s": 18134.6,
+    "est_min_per_ep_g4": 3.79
+  }
+}
