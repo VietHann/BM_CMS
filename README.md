@@ -2,29 +2,18 @@
 
 Fair, controlled, reproducible 200-epoch benchmark of unmodified monaural 2-speaker speech separation architectures (**SepFormer**, **Mamba-TasNet Size S**, **Conv-TasNet**, and **Mamba-TasNet Size S with Learnable Bidirectional Alpha**) on **DNU-2Mix** (`8 kHz`, `mode=min`, `mix_clean`, LibriMix-identical pairing & LUFS mixing).
 
-<p align="center">
-  <img src="assets/architecture_overview.png" width="92%" alt="DNU-2Mix Benchmark Overview"/>
-</p>
+## 1. Main Results — Loaded `best.pt` FP32 Test Benchmark (`DNU-2Mix 3.0s–10.0s`, `N = 3,000`)
 
----
+Trained from scratch for 200 epochs at full utterance length (`random_crop_train: false`, `limit_training_signal_len: false`, `dynamic_mixing: false`, `bf16` + FP32 PIT SI-SNR loss on NVIDIA RTX PRO 6000 Blackwell 96 GB), then loaded from best-validation `best.pt` and evaluated strictly in **`fp32`** on all **`3,000` held-out test mixtures** (`dnu2mix_tt.csv`, speakers `023–026`, `5.4095 h`).
 
-## 1. Benchmark Results — `DNU-2Mix (3.0s–10.0s, Full-Length, FP32 Test Eval)`
-
-All completed models below were trained **from scratch for 200 epochs** at **full utterance length** (`random_crop_train: false`, `limit_training_signal_len: false`, `dynamic_mixing: false`) on NVIDIA RTX PRO 6000 Blackwell (`96 GB`, `bf16` training with FP32 PIT SI-SNR loss) and evaluated strictly in **`fp32`** on all **`3,000` held-out test mixtures** (`dnu2mix_tt.csv`, speakers `023–026`, `5.4095 hours`), exporting identical 15-sample manifests.
-
-| Model | Params | Train Batch (`eff_bs`) | Best Valid SI-SDR (Epoch) | Test SI-SDR Mean / Med (dB) | Test SI-SDRi Mean / Med (dB) | Test SDR Mean / Med (dB) | Test SDRi Mean / Med (dB) | `% ≥ 10 dB` | Latency (`ms/utt`) | Speedup (`×RT`) | Eval VRAM (`MiB`) | Status |
+| Model | Params | Train `eff_bs` | Loaded `best.pt` (Valid SI-SDR) | Test SI-SDR Mean / Med (dB) | Test SI-SDRi Mean / Med (dB) | Test SDR Mean / Med (dB) | Test SDRi Mean / Med (dB) | `% ≥ 10 dB` | Latency (`ms/utt`) | Speedup (`×RT`) | Eval VRAM (`MiB`) | Release `best.pt` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SepFormer Vanilla** | `25,679,361` | `8` (`8`) | **12.0697** *(Ep 155)* | **10.8395 / 11.8671** | **10.8382 / 11.8621** | **11.6184 / 12.3874** | **11.5063 / 12.2704** | **67.13%** | `29.749` | `218.20×` | `769.8` | **Completed** |
-| **Mamba-TasNet Size S** | `7,926,528` | `16` (`16`) | `10.3035` *(Ep 60)* | `9.1138 / 10.1038` | `9.1125 / 10.1011` | `9.8762 / 10.6486` | `9.7641 / 10.5229` | `51.53%` | **`14.113`** | **`459.95×`** | **`407.1`** | **Completed** |
-| **Mamba-TasNet S (Alpha)** | `7,926,544` | `16` (`16`) | — | — | — | — | — | — | — | — | — | Training *(Ep 150+/200)* |
-| **Conv-TasNet** | `3,475,121` | `2×2 GPU × ga=6` (`24`) | — | — | — | — | — | — | — | — | — | Training *(A30s)* |
+| **SepFormer Vanilla** | `25,679,361` | `8` | `Ep 155 (12.0697 dB)` | **10.8395 / 11.8671** | **10.8382 / 11.8621** | **11.6184 / 12.3874** | **11.5063 / 12.2704** | **67.13%** | `29.749` | `218.20×` | `769.8` | [304.2 MiB](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_best.pt) |
+| **Mamba-TasNet Size S** | `7,926,528` | `16` | `Ep 60 (10.3035 dB)` | `9.1138 / 10.1038` | `9.1125 / 10.1011` | `9.8762 / 10.6486` | `9.7641 / 10.5229` | `51.53%` | **`14.113`** | **`459.95×`** | **`407.1`** | [91.1 MiB](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_best.pt) |
 
 > **Key Takeaways (`3.0s–10.0s`):**
 > - **Separation Quality:** Unmodified **SepFormer** leads **Mamba-TasNet Size S** by **`+1.7257 dB` mean SI-SDR** (`10.8395` vs. `9.1138 dB`) and **`+1.7633 dB` median SI-SDR** (`11.8671` vs. `10.1038 dB`), with **`67.13%`** vs. **`51.53%`** of test mixtures exceeding `10 dB` SI-SDR.
 > - **Efficiency:** **Mamba-TasNet Size S** uses **`3.24×` fewer parameters** (`7.93M` vs. `25.68M`), runs **`2.11×` faster** at FP32 inference (`14.11 ms/utt`, `459.95× realtime` vs. `29.75 ms/utt`, `218.20×`), and peaks at **`407.1 MiB`** VRAM (`1.89×` smaller footprint).
-
-### Secondary Experiment Queue: `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`
-- Following completion of the `3.0s–10.0s` benchmark, a controlled follow-up track with **`3.0s <= dur <= 8.0s`** and **per-epoch validation (`eval_every_epochs: 1`)** is queued for unmodified **Mamba-TasNet Size S** (`dnu-mamba-8s`), **SepFormer Vanilla**, and **Conv-TasNet** under separate data/run directories.
 
 ---
 
@@ -46,19 +35,22 @@ All figures below are generated deterministically by [`scripts/generate_plots.py
 
 ---
 
-## 3. Dataset Protocol — `DNU-2Mix (3.0s–10.0s, 8 kHz, min, mix_clean)`
+## 3. Ongoing & Queued Experiments
 
-Generated via [`dataset/scripts/generate_dnu2mix.sh`](dataset/scripts/generate_dnu2mix.sh) following LibriMix conventions (`random.seed(72)`, speaker-disjoint partitions, `pyloudnorm` integrated LUFS ∈ `[-33, -25] dB`, `scipy.signal.resample_poly`, PCM-16 linearity verified in [`dataset/dnu2mix_3_10s/dnu2mix_audit.json`](dataset/dnu2mix_3_10s/dnu2mix_audit.json)):
+| Model | Track | Params | Train Batch (`eff_bs`) | Status |
+| :--- | :---: | :---: | :---: | :---: |
+| **Mamba-TasNet S (Learnable Alpha)** | `DNU-2Mix 3.0s–10.0s` | `7,926,544` | `16` (`16`) | Training *(Ep 178+/200)* |
+| **Conv-TasNet** | `DNU-2Mix 3.0s–10.0s` | `3,475,121` | `2×2 GPU × ga=6` (`24`) | Training *(lab A30s)* |
 
-| Split | Speakers (Disjoint) | Mixtures | Total Hours | Min Dur (s) | Median Dur (s) | Max Dur (s) | Input SNR Mean ± Std (dB) | Max PCM-16 Linearity Err |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`train`** | `18` (`001–018`) | `7,900` | `15.0479 h` | `3.2131` | `6.5494` | `9.9840` | `0.0226 ± 3.5329` | `3.1 × 10^-5` |
-| **`dev`** | `4` (`019–022`) | `3,000` | `6.3477 h` | `4.5410` | `7.6800` | `9.9410` | `-0.0993 ± 3.3536` | `3.1 × 10^-5` |
-| **`test`** | `4` (`023–026`) | `3,000` | `5.4095 h` | `3.4004` | `6.3347` | `9.8402` | `0.0281 ± 3.2617` | `3.1 × 10^-5` |
+- **Secondary Experiment Queue — `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`:** Following completion of the `3.0s–10.0s` benchmark, a controlled follow-up track with **`3.0s <= dur <= 8.0s`** and **per-epoch validation (`eval_every_epochs: 1`)** is queued for unmodified **Mamba-TasNet Size S** (`dnu-mamba-8s`), **SepFormer Vanilla**, and **Conv-TasNet** under separate data/run directories.
 
 ---
 
-## 4. Model Architectures & Training Configurations
+## 4. Benchmark Overview & Model Architectures
+
+<p align="center">
+  <img src="assets/architecture_overview.png" width="92%" alt="DNU-2Mix Benchmark Overview"/>
+</p>
 
 <p align="center">
   <img src="assets/architecture_mamba_tasnet_s.png" width="48%" alt="Mamba-TasNet Size S Architecture"/>
@@ -85,7 +77,19 @@ Generated via [`dataset/scripts/generate_dnu2mix.sh`](dataset/scripts/generate_d
 
 ---
 
-## 5. Pretrained Checkpoints & Matched Audio Samples (GitHub Releases)
+## 5. Dataset Protocol — `DNU-2Mix (3.0s–10.0s, 8 kHz, min, mix_clean)`
+
+Generated via [`dataset/scripts/generate_dnu2mix.sh`](dataset/scripts/generate_dnu2mix.sh) following LibriMix conventions (`random.seed(72)`, speaker-disjoint partitions, `pyloudnorm` integrated LUFS ∈ `[-33, -25] dB`, `scipy.signal.resample_poly`, PCM-16 linearity verified in [`dataset/dnu2mix_3_10s/dnu2mix_audit.json`](dataset/dnu2mix_3_10s/dnu2mix_audit.json)):
+
+| Split | Speakers (Disjoint) | Mixtures | Total Hours | Min Dur (s) | Median Dur (s) | Max Dur (s) | Input SNR Mean ± Std (dB) | Max PCM-16 Linearity Err |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`train`** | `18` (`001–018`) | `7,900` | `15.0479 h` | `3.2131` | `6.5494` | `9.9840` | `0.0226 ± 3.5329` | `3.1 × 10^-5` |
+| **`dev`** | `4` (`019–022`) | `3,000` | `6.3477 h` | `4.5410` | `7.6800` | `9.9410` | `-0.0993 ± 3.3536` | `3.1 × 10^-5` |
+| **`test`** | `4` (`023–026`) | `3,000` | `5.4095 h` | `3.4004` | `6.3347` | `9.8402` | `0.0281 ± 3.2617` | `3.1 × 10^-5` |
+
+---
+
+## 6. Pretrained Checkpoints & Matched Audio Samples (GitHub Releases)
 
 Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` shares the exact same 15 test mixture IDs across models) are published via GitHub Releases:
 
@@ -96,7 +100,7 @@ Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` sh
 
 ---
 
-## 6. Repository Structure
+## 7. Repository Structure
 
 ```text
 BM_CMS/
