@@ -6,10 +6,10 @@ Fair, controlled, reproducible 200-epoch benchmark of unmodified monaural 2-spea
 
 Trained from scratch for 200 epochs at full utterance length (`random_crop_train: false`, `limit_training_signal_len: false`, `dynamic_mixing: false`, `bf16` + FP32 PIT SI-SNR loss on NVIDIA RTX PRO 6000 Blackwell 96 GB), then loaded from best-validation `best.pt` and evaluated strictly in **`fp32`** on all **`3,000` held-out test mixtures** (`dnu2mix_tt.csv`, speakers `023–026`, `5.4095 h`).
 
-| Model | Params | Train `eff_bs` | Loaded `best.pt` (Valid SI-SDR) | Test SI-SDR Mean / Med (dB) | Test SI-SDRi Mean / Med (dB) | Test SDR Mean / Med (dB) | Test SDRi Mean / Med (dB) | `% ≥ 10 dB` | Latency (`ms/utt`) | Speedup (`×RT`) | Eval VRAM (`MiB`) | Release `best.pt` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SepFormer Vanilla** | `25,679,361` | `8` | `Ep 155 (12.0697 dB)` | **10.8395 / 11.8671** | **10.8382 / 11.8621** | **11.6184 / 12.3874** | **11.5063 / 12.2704** | **67.13%** | `29.749` | `218.20×` | `769.8` | [304.2 MiB](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_best.pt) |
-| **Mamba-TasNet Size S** | `7,926,528` | `16` | `Ep 60 (10.3035 dB)` | `9.1138 / 10.1038` | `9.1125 / 10.1011` | `9.8762 / 10.6486` | `9.7641 / 10.5229` | `51.53%` | **`14.113`** | **`459.95×`** | **`407.1`** | [91.1 MiB](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_best.pt) |
+| Model | Params | SI-SDR (dB) | SI-SDRi (dB) | SDR (dB) | SDRi (dB) | Speed (`×RT`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SepFormer Vanilla** | `25.68M` | **10.8395** | **10.8382** | **11.6184** | **11.5063** | `218.2×` |
+| **Mamba-TasNet Size S** | `7.93M` | `9.1138` | `9.1125` | `9.8762` | `9.7641` | **`460.0×`** |
 
 > **Key Takeaways (`3.0s–10.0s`):**
 > - **Separation Quality:** Unmodified **SepFormer** leads **Mamba-TasNet Size S** by **`+1.7257 dB` mean SI-SDR** (`10.8395` vs. `9.1138 dB`) and **`+1.7633 dB` median SI-SDR** (`11.8671` vs. `10.1038 dB`), with **`67.13%`** vs. **`51.53%`** of test mixtures exceeding `10 dB` SI-SDR.
@@ -56,6 +56,22 @@ All figures below are generated deterministically by [`scripts/generate_plots.py
   <img src="assets/architecture_mamba_tasnet_s.png" width="48%" alt="Mamba-TasNet Size S Architecture"/>
   <img src="assets/architecture_sepformer.png" width="48%" alt="SepFormer Vanilla Architecture"/>
 </p>
+
+### Detailed FP32 Test & Efficiency Breakdown
+
+| Metric | **SepFormer Vanilla** | **Mamba-TasNet Size S** |
+| :--- | :---: | :---: |
+| **Exact Parameters** | `25,679,361` | `7,926,528` |
+| **Train Effective Batch (`eff_bs`)** | `8` | `16` |
+| **Best Valid Ckpt (`SI-SDR`)** | `Ep 155` (**12.0697 dB**) | `Ep 60` (`10.3035 dB`) |
+| **Test SI-SDR Median** | **11.8671 dB** | `10.1038 dB` |
+| **Test SI-SDRi Median** | **11.8621 dB** | `10.1011 dB` |
+| **Test SDR Median** | **12.3874 dB** | `10.6486 dB` |
+| **Test SDRi Median** | **12.2704 dB** | `10.5229 dB` |
+| **Mixtures `≥ 10 dB` SI-SDR** | **67.13%** | `51.53%` |
+| **Inference Latency (`ms/utt`)** | `29.749` | **`14.113`** |
+| **Realtime Speedup (`×RT`)** | `218.20×` | **`459.95×`** |
+| **Eval Peak VRAM (`MiB`)** | `769.8` | **`407.1`** |
 
 <details>
 <summary>Verified Training Hyperparameters & Environment Controls (<code>resolved_config.yaml</code>)</summary>
