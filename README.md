@@ -35,14 +35,21 @@ All figures below are generated deterministically by [`scripts/generate_plots.py
 
 ---
 
-## 3. Ongoing & Queued Experiments
+## 3. Ablation — Mamba-TasNet Size S: Fixed `0.5 / 0.5` vs Learnable `α / (1 − α)`
 
-| Model | Track | Params | Train Batch (`eff_bs`) | Status |
-| :--- | :---: | :---: | :---: | :---: |
-| **Mamba-TasNet S (Learnable Alpha)** | `DNU-2Mix 3.0s–10.0s` | `7,926,544` | `16` (`16`) | Training *(Ep 178+/200)* |
-| **Conv-TasNet** | `DNU-2Mix 3.0s–10.0s` | `3,475,121` | `2×2 GPU × ga=6` (`24`) | Training *(lab A30s)* |
+Controlled ablation replacing fixed bidirectional averaging (`0.5·h_fwd + 0.5·h_bwd`) across all 16 BiMamba layers with a learnable per-layer scalar gate `α_l·h_fwd + (1 − α_l)·h_bwd` (`α_l = σ(w_l)`, initialized at `0.5`, `+16` params; identical `DNU-2Mix 3.0s–10.0s` data, `seed=1234`, `eff_bs=16`).
 
-- **Secondary Experiment Queue — `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`:** Following completion of the `3.0s–10.0s` benchmark, a controlled follow-up track with **`3.0s <= dur <= 8.0s`** and **per-epoch validation (`eval_every_epochs: 1`)** is queued for unmodified **Mamba-TasNet Size S** (`dnu-mamba-8s`), **SepFormer Vanilla**, and **Conv-TasNet** under separate data/run directories.
+| Variant | Fusion Rule | Params | Best Valid SI-SDR | Test SI-SDR / SI-SDRi (dB) | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline (`0.5 / 0.5`)** | `0.5·fwd + 0.5·bwd` | `7,926,528` | **10.3035** *(Ep 60)* | `9.1138 / 9.1125` | **Completed** |
+| **Learnable (`α / 1 − α`)** | `α_l·fwd + (1−α_l)·bwd` | `7,926,544` *(+16)* | `10.0895` *(Ep 60)* | *Pending FP32 eval* | Training *(Ep 183/200)* |
+
+*Full FP32 test `Δ` (SI-SDR, SI-SDRi, SDR, SDRi) and the 16-layer learned `α_l` vs `1 − α_l` breakdown + figure will be added right after Epoch 200 completes.*
+
+### Other Ongoing & Queued Runs
+
+- **Conv-TasNet (`3,475,121` params, `eff_bs=24`):** Training on `DNU-2Mix 3.0s–10.0s` (lab A30s).
+- **Secondary Track — `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`:** Queued for unmodified **Mamba-TasNet Size S**, **SepFormer Vanilla**, and **Conv-TasNet** under isolated data/run directories.
 
 ---
 
