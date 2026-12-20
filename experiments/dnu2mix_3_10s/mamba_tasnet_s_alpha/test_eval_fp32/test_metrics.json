@@ -1,0 +1,30 @@
+{
+  "checkpoint": "/content/runs/dnu2mix_mambatasnet_s_alpha/checkpoints/best.pt",
+  "checkpoint_epoch": 60,
+  "checkpoint_best_valid_sisdr": 10.089470298409463,
+  "checkpoint_best_valid_sisdri": 10.087566121439139,
+  "test_count": 3000,
+  "param_counts": {
+    "encoder": 4096,
+    "masknet": 7918352,
+    "decoder": 4096,
+    "total": 7926544
+  },
+  "eval_precision": "fp32",
+  "si_sdr_mean_db": 9.3803,
+  "si_sdr_median_db": 10.3132,
+  "si_sdr_std_db": 3.0777,
+  "si_sdri_mean_db": 9.379,
+  "si_sdri_median_db": 10.3103,
+  "si_sdri_std_db": 3.0797,
+  "sdr_mean_db": 10.1118,
+  "sdr_median_db": 10.8216,
+  "sdri_mean_db": 9.9997,
+  "sdri_median_db": 10.6999,
+  "mean_infer_ms_per_utt": 36.804,
+  "total_audio_sec": 19474.16,
+  "total_infer_sec": 110.411,
+  "rtf_gpu": 0.00567,
+  "speedup_x_realtime": 176.38,
+  "peak_infer_vram_mib": 407.1
+}

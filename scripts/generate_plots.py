@@ -21,16 +21,26 @@ FIG_DIR = ROOT / "assets" / "figures"
 MODELS = [
     {
         "key": "mamba_tasnet_s",
-        "label": "Mamba-TasNet Size S (7.93M)",
-        "short": "Mamba-TasNet S",
+        "label": "Mamba-TasNet Size S (0.5/0.5, 7.93M)",
+        "short": "Mamba-S (0.5/0.5)",
         "color": "#1f77b4",
+        "hw": "G4",
         "dir": EXP_DIR / "mamba_tasnet_s",
+    },
+    {
+        "key": "mamba_tasnet_s_alpha",
+        "label": "Mamba-TasNet Size S (α/1−α, 7.93M+16)",
+        "short": "Mamba-S (α/1−α)",
+        "color": "#2ca02c",
+        "hw": "A100",
+        "dir": EXP_DIR / "mamba_tasnet_s_alpha",
     },
     {
         "key": "sepformer",
         "label": "SepFormer Vanilla (25.68M)",
         "short": "SepFormer",
         "color": "#d62728",
+        "hw": "G4",
         "dir": EXP_DIR / "sepformer",
     },
 ]
@@ -144,52 +154,58 @@ def plot_test_comparison(out_path: Path) -> None:
         ("SDRi Mean", "sdri_mean_db"),
     ]
     x = np.arange(len(metric_specs))
-    width = 0.36
+    n_m = len(MODELS)
+    width = 0.25 if n_m >= 3 else 0.36
     for idx, m in enumerate(MODELS):
         tm = metrics_by_key[m["key"]]
         vals = [tm[k] for _, k in metric_specs]
-        offset = (idx - 0.5) * width
+        offset = (idx - (n_m - 1) / 2.0) * width
         bars = ax_q.bar(x + offset, vals, width, label=m["label"], color=m["color"], edgecolor="black", linewidth=0.5, alpha=0.92)
         for b, v in zip(bars, vals):
-            ax_q.text(b.get_x() + b.get_width() / 2, v + 0.16, f"{v:.2f}", ha="center", va="bottom", fontsize=8.3, fontweight="bold")
+            ax_q.text(b.get_x() + b.get_width() / 2, v + 0.14, f"{v:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
 
     ax_q.set_xticks(x)
     ax_q.set_xticklabels([lbl for lbl, _ in metric_specs], rotation=18, ha="right")
     ax_q.set_ylabel("Score (dB)")
-    ax_q.set_ylim(0, 14.2)
+    ax_q.set_ylim(0, 14.4)
     ax_q.set_title("Separation Quality on Held-Out Test Set (N=3,000, FP32)")
-    ax_q.legend(loc="upper left")
+    ax_q.legend(loc="upper left", fontsize=8.5)
 
     # Right panel: normalized efficiency trade-off summary with exact values
-    eff_labels = ["Speedup\n(× realtime)", "1 / Latency\n(utt / sec)", "Params\n(Millions)", "Peak Eval VRAM\n(GiB)"]
-    mamba_tm = metrics_by_key["mamba_tasnet_s"]
-    sep_tm = metrics_by_key["sepformer"]
-    raw_pairs = [
-        (mamba_tm["speedup_x_realtime"], sep_tm["speedup_x_realtime"], lambda v: f"{v:.1f}×"),
-        (1000.0 / mamba_tm["mean_infer_ms_per_utt"], 1000.0 / sep_tm["mean_infer_ms_per_utt"], lambda v: f"{v:.1f}/s\n({1000.0/v:.1f}ms)"),
-        (mamba_tm["param_counts"]["total"] / 1e6, sep_tm["param_counts"]["total"] / 1e6, lambda v: f"{v:.2f}M"),
-        (mamba_tm["peak_infer_vram_mib"] / 1024.0, sep_tm["peak_infer_vram_mib"] / 1024.0, lambda v: f"{v*1024:.0f} MiB"),
+    eff_labels = ["Speedup*\n(× realtime)", "1 / Latency*\n(utt / sec)", "Params\n(Millions)", "Peak Eval VRAM\n(GiB)"]
+    row_vals = []
+    for m in MODELS:
+        tm = metrics_by_key[m["key"]]
+        row_vals.append([
+            tm["speedup_x_realtime"],
+            1000.0 / tm["mean_infer_ms_per_utt"],
+            tm["param_counts"]["total"] / 1e6,
+            tm["peak_infer_vram_mib"] / 1024.0,
+        ])
+    row_vals_arr = np.asarray(row_vals, dtype=np.float64)
+    row_max = row_vals_arr.max(axis=0)
+    fmts = [
+        lambda v, hw: f"{v:.1f}× ({hw})",
+        lambda v, hw: f"{v:.1f}/s ({1000.0/v:.1f}ms, {hw})",
+        lambda v, hw: f"{v:.2f}M",
+        lambda v, hw: f"{v*1024:.0f} MiB",
     ]
     y = np.arange(len(eff_labels))
-    h = 0.34
-    mamba_norm = [p[0] / max(p[0], p[1]) for p in raw_pairs]
-    sep_norm = [p[1] / max(p[0], p[1]) for p in raw_pairs]
-
-    b1 = ax_eff.barh(y - h / 2, mamba_norm, h, color=MODELS[0]["color"], edgecolor="black", linewidth=0.5, alpha=0.92, label=MODELS[0]["short"])
-    b2 = ax_eff.barh(y + h / 2, sep_norm, h, color=MODELS[1]["color"], edgecolor="black", linewidth=0.5, alpha=0.92, label=MODELS[1]["short"])
-
-    for bar, (mv, _, fmt) in zip(b1, raw_pairs):
-        ax_eff.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2, fmt(mv), va="center", ha="left", fontsize=8.5, fontweight="bold")
-    for bar, (_, sv, fmt) in zip(b2, raw_pairs):
-        ax_eff.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2, fmt(sv), va="center", ha="left", fontsize=8.5, fontweight="bold")
+    h = 0.25 if n_m >= 3 else 0.34
+    for idx, m in enumerate(MODELS):
+        norm_v = row_vals_arr[idx] / row_max
+        offset = (idx - (n_m - 1) / 2.0) * h
+        bars = ax_eff.barh(y + offset, norm_v, h, color=m["color"], edgecolor="black", linewidth=0.5, alpha=0.92, label=f"{m['short']} ({m['hw']})")
+        for bar, raw_v, fmt in zip(bars, row_vals_arr[idx], fmts):
+            ax_eff.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2, fmt(raw_v, m["hw"]), va="center", ha="left", fontsize=7.6, fontweight="bold")
 
     ax_eff.set_yticks(y)
     ax_eff.set_yticklabels(eff_labels)
     ax_eff.invert_yaxis()
-    ax_eff.set_xlim(0, 1.38)
-    ax_eff.set_xlabel("Relative Scale (Normalized per Row = 1.0)")
-    ax_eff.set_title("Model Footprint & Inference Efficiency (FP32, G4)")
-    ax_eff.legend(loc="lower right")
+    ax_eff.set_xlim(0, 1.56)
+    ax_eff.set_xlabel("Relative Scale (Normalized per Row = 1.0)\n*Speed measured on G4 (Baseline/SepFormer) vs A100-40GB (Alpha)")
+    ax_eff.set_title("Model Footprint & Inference Efficiency (FP32)")
+    ax_eff.legend(loc="lower right", fontsize=8.0)
 
     fig.suptitle("DNU-2Mix (3.0s–10.0s) — FP32 Benchmark Summary (Quality vs. Efficiency)", fontsize=13.5, fontweight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
@@ -234,12 +250,44 @@ def plot_test_distributions(out_path: Path) -> None:
     plt.close(fig)
 
 
+def plot_mamba_alpha_weights(out_path: Path) -> None:
+    alpha_path = EXP_DIR / "mamba_tasnet_s_alpha" / "test_eval_fp32" / "learned_alphas.json"
+    with alpha_path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    fig, (ax_best, ax_latest) = plt.subplots(1, 2, figsize=(13.5, 4.9), sharey=True)
+    specs = [
+        (ax_best, "best", f"Best Ckpt — Ep {data['best']['epoch']} (mean α = {data['best']['alpha_mean']:.4f})"),
+        (ax_latest, "latest", f"Final Ckpt — Ep {data['latest']['epoch']} (mean α = {data['latest']['alpha_mean']:.4f})"),
+    ]
+    for ax, key, title in specs:
+        layers = data[key]["layers"]
+        xs = np.array([l["layer"] for l in layers])
+        a_fwd = np.array([l["alpha_fwd"] for l in layers])
+        a_bwd = np.array([l["one_minus_alpha_bwd"] for l in layers])
+        ax.bar(xs, a_fwd, color="#2ca02c", alpha=0.88, edgecolor="black", linewidth=0.45, label="α (Forward)")
+        ax.bar(xs, a_bwd, bottom=a_fwd, color="#1f77b4", alpha=0.68, edgecolor="black", linewidth=0.45, label="1 − α (Backward)")
+        ax.axhline(0.50, color="#d62728", linestyle="--", linewidth=1.6, label="Fixed baseline (0.50)")
+        ax.set_xticks(xs)
+        ax.set_xticklabels([f"L{int(i)}" for i in xs], fontsize=8.5)
+        ax.set_ylim(0.42, 0.58)
+        ax.set_xlabel("BiMamba Layer")
+        ax.set_title(title)
+        ax.legend(loc="upper right", fontsize=8.2)
+    ax_best.set_ylabel("Fusion Weight (Zoomed: 0.42 – 0.58)")
+    fig.suptitle("Mamba-TasNet Size S — Learned Bidirectional Fusion Weights (α vs. 1 − α)", fontsize=13.0, fontweight="bold", y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
+    fig.savefig(out_path, dpi=300)
+    plt.close(fig)
+
+
 def main() -> None:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     plot_training_curves(FIG_DIR / "dnu2mix_3_10s_training_curves.png")
     plot_test_comparison(FIG_DIR / "dnu2mix_3_10s_test_comparison.png")
     plot_test_distributions(FIG_DIR / "dnu2mix_3_10s_test_distributions.png")
-    print("GENERATED_3_FIGURES_OK")
+    plot_mamba_alpha_weights(FIG_DIR / "dnu2mix_3_10s_mamba_alpha_weights.png")
+    print("GENERATED_4_FIGURES_OK")
 
 
 if __name__ == "__main__":
