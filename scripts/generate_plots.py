@@ -20,6 +20,14 @@ FIG_DIR = ROOT / "assets" / "figures"
 
 MODELS = [
     {
+        "key": "conv_tasnet",
+        "label": "Conv-TasNet (3.48M)",
+        "short": "Conv-TasNet",
+        "color": "#9467bd",
+        "hw": "A30*",
+        "dir": EXP_DIR / "conv_tasnet",
+    },
+    {
         "key": "mamba_tasnet_s",
         "label": "Mamba-TasNet Size S (0.5/0.5, 7.93M)",
         "short": "Mamba-S (0.5/0.5)",
@@ -155,14 +163,14 @@ def plot_test_comparison(out_path: Path) -> None:
     ]
     x = np.arange(len(metric_specs))
     n_m = len(MODELS)
-    width = 0.25 if n_m >= 3 else 0.36
+    width = 0.20 if n_m >= 4 else (0.25 if n_m >= 3 else 0.36)
     for idx, m in enumerate(MODELS):
         tm = metrics_by_key[m["key"]]
         vals = [tm[k] for _, k in metric_specs]
         offset = (idx - (n_m - 1) / 2.0) * width
         bars = ax_q.bar(x + offset, vals, width, label=m["label"], color=m["color"], edgecolor="black", linewidth=0.5, alpha=0.92)
         for b, v in zip(bars, vals):
-            ax_q.text(b.get_x() + b.get_width() / 2, v + 0.14, f"{v:.2f}", ha="center", va="bottom", fontsize=7.0, fontweight="bold")
+            ax_q.text(b.get_x() + b.get_width() / 2, v + 0.14, f"{v:.2f}", ha="center", va="bottom", fontsize=6.1, fontweight="bold")
 
     ax_q.set_xticks(x)
     ax_q.set_xticklabels([lbl for lbl, _ in metric_specs], rotation=18, ha="right")
@@ -191,19 +199,19 @@ def plot_test_comparison(out_path: Path) -> None:
         lambda v, hw: f"{v*1024:.0f} MiB",
     ]
     y = np.arange(len(eff_labels))
-    h = 0.25 if n_m >= 3 else 0.34
+    h = 0.20 if n_m >= 4 else (0.25 if n_m >= 3 else 0.34)
     for idx, m in enumerate(MODELS):
         norm_v = row_vals_arr[idx] / row_max
         offset = (idx - (n_m - 1) / 2.0) * h
         bars = ax_eff.barh(y + offset, norm_v, h, color=m["color"], edgecolor="black", linewidth=0.5, alpha=0.92, label=f"{m['short']} ({m['hw']})")
         for bar, raw_v, fmt in zip(bars, row_vals_arr[idx], fmts):
-            ax_eff.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2, fmt(raw_v, m["hw"]), va="center", ha="left", fontsize=7.6, fontweight="bold")
+            ax_eff.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2, fmt(raw_v, m["hw"]), va="center", ha="left", fontsize=7.0, fontweight="bold")
 
     ax_eff.set_yticks(y)
     ax_eff.set_yticklabels(eff_labels)
     ax_eff.invert_yaxis()
-    ax_eff.set_xlim(0, 1.56)
-    ax_eff.set_xlabel("Relative Scale (Normalized per Row = 1.0)\n*Speed measured on G4 (Baseline/SepFormer) vs A100-40GB (Alpha)")
+    ax_eff.set_xlim(0, 1.62)
+    ax_eff.set_xlabel("Relative Scale (Normalized per Row = 1.0)\n*Speed: G4 (SepFormer/Mamba-S), A100-40GB (Alpha), shared A30* (Conv-TasNet)")
     ax_eff.set_title("Model Footprint & Inference Efficiency (FP32)")
     ax_eff.legend(loc="lower right", fontsize=8.0)
 

@@ -1,0 +1,31 @@
+{
+  "model": "Conv-TasNet",
+  "checkpoint": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/runs/dnu2mix_convtasnet/checkpoints/best.pt",
+  "checkpoint_epoch": 110,
+  "checkpoint_best_valid_sisdr": 9.996396322076519,
+  "checkpoint_best_valid_sisdri": 9.994492149362962,
+  "test_count": 3000,
+  "param_counts": {
+    "encoder": 8704,
+    "separator": 3458224,
+    "decoder": 8193,
+    "total": 3475121
+  },
+  "eval_precision": "fp32",
+  "si_sdr_mean_db": 9.104,
+  "si_sdr_median_db": 9.7232,
+  "si_sdr_std_db": 3.0631,
+  "si_sdri_mean_db": 9.1027,
+  "si_sdri_median_db": 9.7317,
+  "si_sdri_std_db": 3.0646,
+  "sdr_mean_db": 9.8024,
+  "sdr_median_db": 10.3046,
+  "sdri_mean_db": 9.6903,
+  "sdri_median_db": 10.1946,
+  "mean_infer_ms_per_utt": 42.84,
+  "total_audio_sec": 19474.16,
+  "total_infer_sec": 128.519,
+  "rtf_gpu": 0.006599,
+  "speedup_x_realtime": 151.53,
+  "peak_infer_vram_mib": 203.9
+}

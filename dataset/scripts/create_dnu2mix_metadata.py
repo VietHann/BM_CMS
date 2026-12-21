@@ -14,6 +14,7 @@ import os
 import random
 import warnings
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -45,22 +46,31 @@ def set_utt_pairs(dnu_md_file: pd.DataFrame, n_src: int = 2):
     return pair_list
 
 
-def set_pairs(dnu_md_file: pd.DataFrame, subset_name: str, n_src: int = 2, eval_mixtures: int = 3000):
-    if "train" in subset_name:
+def set_pairs(
+    dnu_md_file: pd.DataFrame,
+    subset_name: str,
+    n_src: int = 2,
+    eval_mixtures: int = 3000,
+    train_mixtures: Optional[int] = None,
+):
+    if "train" in subset_name and train_mixtures is None:
         return set_utt_pairs(dnu_md_file, n_src)
 
+    target_n = train_mixtures if "train" in subset_name else eval_mixtures
     seen = set()
     utt_pairs = []
-    while len(utt_pairs) < eval_mixtures:
+    while len(utt_pairs) < target_n:
         batch = set_utt_pairs(dnu_md_file, n_src)
+        if not batch:
+            raise RuntimeError(f"Could not form more unique {n_src}-speaker pairs for {subset_name} (got {len(utt_pairs)}/{target_n})")
         for couple in batch:
             key = tuple(sorted(couple))
             if key not in seen:
                 seen.add(key)
                 utt_pairs.append(couple)
-                if len(utt_pairs) >= eval_mixtures:
+                if len(utt_pairs) >= target_n:
                     break
-    return utt_pairs[:eval_mixtures]
+    return utt_pairs[:target_n]
 
 
 def read_sources(metadata_file: pd.DataFrame, pair, n_src: int, dnu_dir: Path):
@@ -140,14 +150,28 @@ def compute_gain(loudness, renormalize_loudness):
     return [float(np.power(10.0, (renorm - orig) / 20.0)) for orig, renorm in zip(loudness, renormalize_loudness)]
 
 
-def create_dnu2mix_df(dnu_md_file: pd.DataFrame, dnu_dir: Path, subset_name: str, n_src: int = 2, eval_mixtures: int = 3000):
+def create_dnu2mix_df(
+    dnu_md_file: pd.DataFrame,
+    dnu_dir: Path,
+    subset_name: str,
+    n_src: int = 2,
+    eval_mixtures: int = 3000,
+    train_mixtures: Optional[int] = None,
+):
     cols_md = ["mixture_ID"]
     cols_info = ["mixture_ID"]
     for i in range(n_src):
         cols_md.extend([f"source_{i + 1}_path", f"source_{i + 1}_gain"])
         cols_info.extend([f"speaker_{i + 1}_ID", f"speaker_{i + 1}_sex"])
 
-    pairs = set_pairs(dnu_md_file, subset_name, n_src=n_src, eval_mixtures=eval_mixtures)
+    gen_train_n = (train_mixtures + 200) if (train_mixtures is not None and "train" in subset_name) else train_mixtures
+    pairs = set_pairs(
+        dnu_md_file,
+        subset_name,
+        n_src=n_src,
+        eval_mixtures=eval_mixtures,
+        train_mixtures=gen_train_n,
+    )
     md_rows = []
     info_rows = []
     clip_counter = 0
@@ -175,7 +199,11 @@ def create_dnu2mix_df(dnu_md_file: pd.DataFrame, dnu_dir: Path, subset_name: str
     mixtures_md = pd.DataFrame(md_rows, columns=cols_md)
     mixtures_info = pd.DataFrame(info_rows, columns=cols_info)
     if "train" in subset_name:
-        keep_n = (len(mixtures_md) // 100) * 100
+        if train_mixtures is not None:
+            assert len(mixtures_md) >= train_mixtures, f"Only created {len(mixtures_md)} valid train pairs < {train_mixtures}"
+            keep_n = train_mixtures
+        else:
+            keep_n = (len(mixtures_md) // 100) * 100
         mixtures_md = mixtures_md.iloc[:keep_n].reset_index(drop=True)
         mixtures_info = mixtures_info.iloc[:keep_n].reset_index(drop=True)
 
@@ -190,6 +218,7 @@ def main():
     parser.add_argument("--metadata_outdir", type=str, required=True)
     parser.add_argument("--n_src", type=int, default=2)
     parser.add_argument("--eval_mixtures", type=int, default=3000)
+    parser.add_argument("--train_mixtures", type=int, default=None, help="Optional target train mixtures using deduplicated cross-speaker pair reuse (e.g. 13900 for Libri2Mix train-100 size)")
     parser.add_argument("--seed", type=int, default=72)
     args = parser.parse_args()
 
@@ -205,7 +234,12 @@ def main():
             raise FileNotFoundError(f"Missing subset metadata CSV: {in_csv}")
         df_sub = pd.read_csv(in_csv)
         mix_df, info_df = create_dnu2mix_df(
-            df_sub, dnu_dir, subset_name, n_src=args.n_src, eval_mixtures=args.eval_mixtures
+            df_sub,
+            dnu_dir,
+            subset_name,
+            n_src=args.n_src,
+            eval_mixtures=args.eval_mixtures,
+            train_mixtures=args.train_mixtures,
         )
         out_md = md_out_dir / f"dnu2mix_{subset_name}.csv"
         out_info = md_out_dir / f"dnu2mix_{subset_name}_info.csv"

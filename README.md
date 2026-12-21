@@ -11,13 +11,14 @@ Trained from scratch for 200 epochs at full utterance length (`random_crop_train
 | **SepFormer Vanilla** | `25.68M` | **10.8395** | **10.8382** | **11.6184** | **11.5063** | `218.2× (G4)` |
 | **Mamba-TasNet Size S (`α / 1−α`)** | `7.93M` | `9.3803` | `9.3790` | `10.1118` | `9.9997` | `176.4× (A100)` |
 | **Mamba-TasNet Size S (`0.5 / 0.5`)** | `7.93M` | `9.1138` | `9.1125` | `9.8762` | `9.7641` | **`460.0× (G4)`** |
+| **Conv-TasNet Vanilla** | **`3.48M`** | `9.1040` | `9.1027` | `9.8024` | `9.6903` | `151.5× (A30*)` |
 
 > **Key Takeaways (`3.0s–10.0s`):**
 > - **Separation Quality:** Unmodified **SepFormer** leads **Mamba-TasNet Size S (`0.5/0.5`)** by **`+1.7257 dB` mean SI-SDR** (`10.8395` vs. `9.1138 dB`) and **`+1.7633 dB` median SI-SDR** (`11.8671` vs. `10.1038 dB`), with **`67.13%`** vs. **`51.53%`** of test mixtures exceeding `10 dB` SI-SDR.
 > - **Learnable Bidirectional Fusion (`+16` params):** Replacing fixed `0.5/0.5` averaging with per-layer **`α_l / (1−α_l)`** lifted **Mamba-TasNet Size S** test quality by **`+0.2665 dB` SI-SDR / SI-SDRi** (`9.3803` vs. `9.1138 dB`) and **`+3.30%`** mixtures `≥ 10 dB` (`54.83%` vs. `51.53%`) at identical VRAM (`407.1 MiB`).
-> - **Efficiency:** **Mamba-TasNet Size S** uses **`3.24×` fewer parameters** (`7.93M` vs. `25.68M`), runs **`2.11×` faster** than SepFormer on the same G4 GPU (`14.11 ms/utt`, `459.95×` vs. `29.75 ms/utt`, `218.20×`), and peaks at **`407.1 MiB`** VRAM (`1.89×` smaller footprint).
+> - **Efficiency:** **Conv-TasNet** achieves **`9.1040 dB` mean SI-SDR** (virtually tied with **Mamba-S `0.5/0.5`** `9.1138 dB`) with **`2.28×` fewer params** (`3.48M` vs. `7.93M`) and **`203.9 MiB`** peak VRAM (`3.78×` smaller than SepFormer's `769.8 MiB`). On the same dedicated G4 GPU, **Mamba-S** runs **`2.11×` faster** than SepFormer (`14.11` vs. `29.75 ms/utt`).
 >
-> *\*Inference speed depends on GPU hardware: **SepFormer** and **Mamba-S (`0.5/0.5`)** were evaluated on **RTX PRO 6000 Blackwell (G4)**; **Mamba-S (`α/1−α`)** was evaluated on **A100-SXM4-40GB**.*
+> *\*Inference speed depends on GPU hardware: **SepFormer** and **Mamba-S (`0.5/0.5`)** on dedicated **RTX PRO 6000 Blackwell (G4)**; **Mamba-S (`α/1−α`)** on dedicated **A100-SXM4-40GB**; **Conv-TasNet** on shared lab **NVIDIA A30**.*
 
 ---
 
@@ -79,10 +80,12 @@ Controlled ablation replacing fixed bidirectional averaging (`0.5·h_fwd + 0.5·
 
 </details>
 
-### Other Ongoing & Queued Runs
+### Ongoing Runs & Next Dataset Track (`DNU-2Mix-8s-13.9k`)
 
-- **Conv-TasNet (`3,475,121` params, `eff_bs=24`):** Training on `DNU-2Mix 3.0s–10.0s` (lab A30s; remote host currently offline).
-- **Secondary Track — `DNU-2Mix-8s (3.0s–8.0s, eval_every_epochs=1)`:** **Mamba-TasNet Size S (`0.5/0.5`)** is now generating isolated `3.0s–8.0s` data & starting 200-epoch training on **A100-40GB** (`dnu-sepformer-acc2`); **SepFormer Vanilla** and **Conv-TasNet** are queued under isolated data/run directories.
+- **`DNU-2Mix-8s-13.9k (3.0s–8.0s, 13,900 / 3,000 / 3,000, Libri2Mix train-100 size)`:** Generated & audited (`speaker_disjoint_verified: true`, `0` duplicate train pairs, [`dataset/dnu2mix_8s_13k9/dnu2mix_audit.json`](dataset/dnu2mix_8s_13k9/dnu2mix_audit.json)).
+  - **Conv-TasNet Vanilla (`3.48M`, `eff_bs=24`, `eval_every=5`):** **Training** on lab `3× NVIDIA A30` (`tmux: conv-13k9`).
+  - **SepFormer / Mamba-TasNet:** queued under isolated run directories.
+- **Note on paused experiments:** `Mamba-TasNet Size M (α/1−α)` on `3.0s–10.0s` stopped at Ep `74/200` (best valid `9.198 dB`, local backup preserved); `DNU-2Mix-8s (3,900)` paused at Ep `31/200` in favor of `13.9k`.
 
 ---
 
@@ -99,19 +102,19 @@ Controlled ablation replacing fixed bidirectional averaging (`0.5·h_fwd + 0.5·
 
 ### Detailed FP32 Test & Efficiency Breakdown
 
-| Metric | **SepFormer Vanilla** | **Mamba-TasNet S (`α / 1−α`)** | **Mamba-TasNet S (`0.5 / 0.5`)** |
-| :--- | :---: | :---: | :---: |
-| **Exact Parameters** | `25,679,361` | `7,926,544` | `7,926,528` |
-| **Train Effective Batch (`eff_bs`)** | `8` | `16` | `16` |
-| **Best Valid Ckpt (`SI-SDR`)** | `Ep 155` (**12.0697 dB**) | `Ep 60` (`10.0895 dB`) | `Ep 60` (`10.3035 dB`) |
-| **Test SI-SDR Median** | **11.8671 dB** | `10.3132 dB` | `10.1038 dB` |
-| **Test SI-SDRi Median** | **11.8621 dB** | `10.3103 dB` | `10.1011 dB` |
-| **Test SDR Median** | **12.3874 dB** | `10.8216 dB` | `10.6486 dB` |
-| **Test SDRi Median** | **12.2704 dB** | `10.6999 dB` | `10.5229 dB` |
-| **Mixtures `≥ 10 dB` SI-SDR** | **67.13%** | `54.83%` | `51.53%` |
-| **Inference Latency (`ms/utt`)*** | `29.749 (G4)` | `36.804 (A100)` | **`14.113 (G4)`** |
-| **Realtime Speedup (`×RT`)*** | `218.20× (G4)` | `176.38× (A100)` | **`459.95× (G4)`** |
-| **Eval Peak VRAM (`MiB`)** | `769.8` | **`407.1`** | **`407.1`** |
+| Metric | **SepFormer Vanilla** | **Mamba-TasNet S (`α / 1−α`)** | **Mamba-TasNet S (`0.5 / 0.5`)** | **Conv-TasNet Vanilla** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Exact Parameters** | `25,679,361` | `7,926,544` | `7,926,528` | **`3,475,121`** |
+| **Train Effective Batch (`eff_bs`)** | `8` | `16` | `16` | `24` |
+| **Best Valid Ckpt (`SI-SDR`)** | `Ep 155` (**12.0697 dB**) | `Ep 60` (`10.0895 dB`) | `Ep 60` (`10.3035 dB`) | `Ep 110` (`9.9964 dB`) |
+| **Test SI-SDR Median** | **11.8671 dB** | `10.3132 dB` | `10.1038 dB` | `9.7232 dB` |
+| **Test SI-SDRi Median** | **11.8621 dB** | `10.3103 dB` | `10.1011 dB` | `9.7317 dB` |
+| **Test SDR Median** | **12.3874 dB** | `10.8216 dB` | `10.6486 dB` | `10.3046 dB` |
+| **Test SDRi Median** | **12.2704 dB** | `10.6999 dB` | `10.5229 dB` | `10.1946 dB` |
+| **Mixtures `≥ 10 dB` SI-SDR** | **67.13%** | `54.83%` | `51.53%` | `45.83%` |
+| **Inference Latency (`ms/utt`)*** | `29.749 (G4)` | `36.804 (A100)` | **`14.113 (G4)`** | `42.840 (A30*)` |
+| **Realtime Speedup (`×RT`)*** | `218.20× (G4)` | `176.38× (A100)` | **`459.95× (G4)`** | `151.53× (A30*)` |
+| **Eval Peak VRAM (`MiB`)** | `769.8` | `407.1` | `407.1` | **`203.9`** |
 
 <details>
 <summary>Verified Training Hyperparameters & Environment Controls (<code>resolved_config.yaml</code>)</summary>
@@ -154,6 +157,7 @@ Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` sh
 | **SepFormer Vanilla** | [`v1.0-dnu2mix-3-10s-sepformer`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-sepformer) | [`sepformer_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_best.pt) (`304.2 MiB`) | [`sepformer_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-sepformer/sepformer_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/sepformer/CHECKPOINT.md) |
 | **Mamba-TasNet S (`α / 1−α`)** | [`v1.0-dnu2mix-3-10s-mamba-s-alpha`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-mamba-s-alpha) | [`mambatasnet_s_alpha_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s-alpha/mambatasnet_s_alpha_dnu2mix_3_10s_best.pt) (`91.1 MiB`) | [`mambatasnet_s_alpha_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s-alpha/mambatasnet_s_alpha_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/mamba_tasnet_s_alpha/CHECKPOINT.md) |
 | **Mamba-TasNet Size S (`0.5 / 0.5`)** | [`v1.0-dnu2mix-3-10s-mamba-s`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-mamba-s) | [`mambatasnet_s_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_best.pt) (`91.1 MiB`) | [`mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/mamba_tasnet_s/CHECKPOINT.md) |
+| **Conv-TasNet Vanilla** | [`v1.0-dnu2mix-3-10s-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-convtasnet) | [`convtasnet_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-convtasnet/convtasnet_dnu2mix_3_10s_best.pt) (`39.9 MiB`) | [`convtasnet_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-convtasnet/convtasnet_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/conv_tasnet/CHECKPOINT.md) |
 
 ---
 
@@ -171,9 +175,14 @@ BM_CMS/
 │       └── dnu2mix_3_10s_mamba_alpha_weights.png
 ├── dataset/
 │   ├── dnu2mix_3_10s/dnu2mix_audit.json
-│   └── scripts/{generate_dnu2mix.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py}
+│   ├── dnu2mix_8s_13k9/dnu2mix_audit.json
+│   └── scripts/{generate_dnu2mix.sh,generate_dnu2mix_8s_13k9.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py}
 ├── experiments/
 │   └── dnu2mix_3_10s/
+│       ├── conv_tasnet/
+│       │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json
+│       │   ├── metrics.jsonl, train_log.txt
+│       │   └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
 │       ├── mamba_tasnet_s/
 │       │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json, gpu_benchmark.json
 │       │   ├── metrics.jsonl, train_log.txt
