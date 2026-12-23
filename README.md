@@ -22,6 +22,19 @@ Trained from scratch for 200 epochs at full utterance length (`random_crop_train
 
 ---
 
+## 1b. `DNU-2Mix-8s-4k` Track (`4,000 / 1,000 / 1,000`, `3.0s–8.0s`, `eval_every=1`)
+
+Prefix slice from `DNU-2Mix-8s-13.9k` (`8 kHz`, `mode=min`, `mix_clean`, unique cross-speaker pairs verified, speaker-disjoint `17 / 3 / 4`; audit in [`dataset/dnu2mix_8s_4k/dnu2mix_audit.json`](dataset/dnu2mix_8s_4k/dnu2mix_audit.json)). Models evaluated in **`fp32`** on all **`1,000` held-out test mixtures** (`1.6523 h`):
+
+| Model | Params | Best Valid (Ep) | Test SI-SDR | Test SI-SDRi | Test SDR | Test SDRi | Speed (`×RT`)* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Conv-TasNet Vanilla** | `3.48M` | `8.9324 dB` (`Ep 81`) | `8.5014` (`med 8.9481`) | `8.5079` | `9.0746` | `8.9599` | `256.5× (A30*)` |
+| **Mamba-TasNet Size S (`0.5 / 0.5`)** | `7.93M` | *Training (`2× A30`)* | — | — | — | — | — |
+
+*\*Conv-TasNet `4k`: `27.90% ≥ 10 dB SI-SDR`, `23.191 ms/utt`, `peak VRAM = 174.4 MiB` on shared lab **NVIDIA A30**. Release: [`v1.0-dnu2mix-8s-4k-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-convtasnet) · [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/conv_tasnet/CHECKPOINT.md).*
+
+---
+
 ## 2. Quantitative Visualizations (300 DPI, Generated from Verified Logs & CSVs)
 
 All figures below are generated deterministically by [`scripts/generate_plots.py`](scripts/generate_plots.py) directly from `metrics.jsonl`, `test_metrics.json`, and `test_results.csv`.
@@ -176,8 +189,14 @@ BM_CMS/
 ├── dataset/
 │   ├── dnu2mix_3_10s/dnu2mix_audit.json
 │   ├── dnu2mix_8s_13k9/dnu2mix_audit.json
-│   └── scripts/{generate_dnu2mix.sh,generate_dnu2mix_8s_13k9.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py}
+│   ├── dnu2mix_8s_4k/dnu2mix_audit.json
+│   └── scripts/{generate_dnu2mix.sh,generate_dnu2mix_8s_13k9.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py,create_dnu2mix_8s_4k_subset.py}
 ├── experiments/
+│   ├── dnu2mix_8s_4k/
+│   │   └── conv_tasnet/
+│   │       ├── CHECKPOINT.md, resolved_config.yaml, model_params.json
+│   │       ├── metrics.jsonl, train_log.txt
+│   │       └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
 │   └── dnu2mix_3_10s/
 │       ├── conv_tasnet/
 │       │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json

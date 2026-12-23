@@ -1,0 +1,87 @@
+{
+  "dataset_name": "DNU-2Mix-8s-4k",
+  "source_dataset": "DNU-2Mix-8s-13.9k (prefix slice)",
+  "protocol": "LibriMix exact pairing + pyloudnorm LUFS [-33, -25] + mode=min + resample_poly",
+  "n_src": 2,
+  "freqs": [
+    "8k"
+  ],
+  "modes": [
+    "min"
+  ],
+  "types": [
+    "mix_clean"
+  ],
+  "splits": {
+    "train": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-8s-4k/wav8k/min/metadata/dnu2mix_tr.csv",
+      "num_mixtures": 4000,
+      "unique_pairs": 4000,
+      "num_speakers": 17,
+      "speakers": [
+        "speaker001",
+        "speaker002",
+        "speaker003",
+        "speaker004",
+        "speaker006",
+        "speaker007",
+        "speaker008",
+        "speaker009",
+        "speaker010",
+        "speaker011",
+        "speaker012",
+        "speaker013",
+        "speaker014",
+        "speaker015",
+        "speaker016",
+        "speaker017",
+        "speaker018"
+      ],
+      "total_hours": 6.5378,
+      "min_dur_s": 3.2131,
+      "median_dur_s": 5.8879,
+      "max_dur_s": 7.93,
+      "snr_mean_db": -0.0221,
+      "snr_std_db": 3.3662,
+      "max_linearity_err_pcm16": 3.1e-05
+    },
+    "dev": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-8s-4k/wav8k/min/metadata/dnu2mix_cv.csv",
+      "num_mixtures": 1000,
+      "unique_pairs": 1000,
+      "num_speakers": 3,
+      "speakers": [
+        "speaker019",
+        "speaker020",
+        "speaker022"
+      ],
+      "total_hours": 1.889,
+      "min_dur_s": 4.541,
+      "median_dur_s": 6.8874,
+      "max_dur_s": 7.9704,
+      "snr_mean_db": -0.0018,
+      "snr_std_db": 3.3562,
+      "max_linearity_err_pcm16": 3.1e-05
+    },
+    "test": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-8s-4k/wav8k/min/metadata/dnu2mix_tt.csv",
+      "num_mixtures": 1000,
+      "unique_pairs": 1000,
+      "num_speakers": 4,
+      "speakers": [
+        "speaker023",
+        "speaker024",
+        "speaker025",
+        "speaker026"
+      ],
+      "total_hours": 1.6523,
+      "min_dur_s": 3.4004,
+      "median_dur_s": 5.908,
+      "max_dur_s": 7.8294,
+      "snr_mean_db": -0.0052,
+      "snr_std_db": 3.3426,
+      "max_linearity_err_pcm16": 3.1e-05
+    }
+  },
+  "speaker_disjoint_verified": true
+}
