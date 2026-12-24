@@ -22,16 +22,17 @@ Trained from scratch for 200 epochs at full utterance length (`random_crop_train
 
 ---
 
-## 1b. `DNU-2Mix-8s-4k` Track (`4,000 / 1,000 / 1,000`, `3.0s–8.0s`, `eval_every=1`)
+## 1b. `DNU-2Mix-8s-4k` Track (`4,000 / 1,000 / 1,000`, `3.0s–8.0s`, `eval_every=1`) — **3/3 Complete**
 
-Prefix slice from `DNU-2Mix-8s-13.9k` (`8 kHz`, `mode=min`, `mix_clean`, unique cross-speaker pairs verified, speaker-disjoint `17 / 3 / 4`; audit in [`dataset/dnu2mix_8s_4k/dnu2mix_audit.json`](dataset/dnu2mix_8s_4k/dnu2mix_audit.json)). Models evaluated in **`fp32`** on all **`1,000` held-out test mixtures** (`1.6523 h`):
+Prefix slice from `DNU-2Mix-8s-13.9k` (`8 kHz`, `mode=min`, `mix_clean`, unique cross-speaker pairs verified, speaker-disjoint `17 / 3 / 4`; audit in [`dataset/dnu2mix_8s_4k/dnu2mix_audit.json`](dataset/dnu2mix_8s_4k/dnu2mix_audit.json)). All 3 models loaded from best-validation `best.pt` and evaluated in **`fp32`** on all **`1,000` held-out test mixtures** (`1.6523 h`) with a **15-sample matched audio manifest**:
 
-| Model | Params | Best Valid (Ep) | Test SI-SDR | Test SI-SDRi | Test SDR | Test SDRi | Speed (`×RT`)* |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Conv-TasNet Vanilla** | `3.48M` | `8.9324 dB` (`Ep 81`) | `8.5014` (`med 8.9481`) | `8.5079` | `9.0746` | `8.9599` | `256.5× (A30*)` |
-| **Mamba-TasNet Size S (`0.5 / 0.5`)** | `7.93M` | *Training (`2× A30`)* | — | — | — | — | — |
+| Model | Params | Best Valid (Ep) | Test SI-SDR (mean / med) | Test SI-SDRi | Test SDR | Test SDRi | `≥ 10 dB` | Speed (`×RT`)* | Peak VRAM |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SepFormer Vanilla** | `25.68M` | **`10.4235 dB`** (`Ep 94`) | **`9.9176 / 10.7827`** | **`9.9241`** | **`10.5205`** | **`10.4058`** | **`62.80%`** | `241.8× (MI300X)` | `875.7 MiB` |
+| **Conv-TasNet Vanilla** | **`3.48M`** | `8.9324 dB` (`Ep 81`) | `8.5014 / 8.9481` | `8.5079` | `9.0746` | `8.9599` | `27.90%` | `256.5× (A30*)` | **`174.4 MiB`** |
+| **Mamba-TasNet Size S (`0.5 / 0.5`)** | `7.93M` | `7.8453 dB` (`Ep 124`) | `8.2357 / 8.9088` | `8.2422` | `8.8124` | `8.6977` | `27.30%` | `96.9× (A30*)` | `395.4 MiB` |
 
-*\*Conv-TasNet `4k`: `27.90% ≥ 10 dB SI-SDR`, `23.191 ms/utt`, `peak VRAM = 174.4 MiB` on shared lab **NVIDIA A30**. Release: [`v1.0-dnu2mix-8s-4k-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-convtasnet) · [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/conv_tasnet/CHECKPOINT.md).*
+> **Key Takeaways (`DNU-2Mix-8s-4k`):** **SepFormer** leads **Conv-TasNet** by **`+1.4162 dB`** and **Mamba-S (`0.5/0.5`)** by **`+1.6819 dB`** mean SI-SDR (`62.80%` vs. `27.90%` / `27.30%` mixtures `≥ 10 dB`). **Conv-TasNet** edges **Mamba-S** by `+0.2657 dB` mean SI-SDR (`+0.0393 dB` median) with **`2.28×` fewer params** and **`2.27×` lower peak VRAM**. *\*Inference hardware: SepFormer on **AMD Instinct MI300X VF** (ROCm 7.1, `24.606 ms/utt`); Conv-TasNet (`23.191 ms/utt`) & Mamba-S (`61.381 ms/utt`) on shared lab **NVIDIA A30**.*
 
 ---
 
@@ -171,6 +172,9 @@ Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` sh
 | **Mamba-TasNet S (`α / 1−α`)** | [`v1.0-dnu2mix-3-10s-mamba-s-alpha`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-mamba-s-alpha) | [`mambatasnet_s_alpha_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s-alpha/mambatasnet_s_alpha_dnu2mix_3_10s_best.pt) (`91.1 MiB`) | [`mambatasnet_s_alpha_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s-alpha/mambatasnet_s_alpha_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/mamba_tasnet_s_alpha/CHECKPOINT.md) |
 | **Mamba-TasNet Size S (`0.5 / 0.5`)** | [`v1.0-dnu2mix-3-10s-mamba-s`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-mamba-s) | [`mambatasnet_s_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_best.pt) (`91.1 MiB`) | [`mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-mamba-s/mambatasnet_s_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/mamba_tasnet_s/CHECKPOINT.md) |
 | **Conv-TasNet Vanilla** | [`v1.0-dnu2mix-3-10s-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-3-10s-convtasnet) | [`convtasnet_dnu2mix_3_10s_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-convtasnet/convtasnet_dnu2mix_3_10s_best.pt) (`39.9 MiB`) | [`convtasnet_dnu2mix_3_10s_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-3-10s-convtasnet/convtasnet_dnu2mix_3_10s_audio_samples.tar.gz) (`6.1 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_3_10s/conv_tasnet/CHECKPOINT.md) |
+| **SepFormer Vanilla (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-sepformer`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-sepformer) | [`sepformer_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-sepformer/sepformer_dnu2mix_8s_4k_best.pt) (`304.2 MiB`) | [`sepformer_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-sepformer/sepformer_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/sepformer/CHECKPOINT.md) |
+| **Conv-TasNet Vanilla (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-convtasnet) | [`convtasnet_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-convtasnet/convtasnet_dnu2mix_8s_4k_best.pt) (`39.9 MiB`) | [`convtasnet_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-convtasnet/convtasnet_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/conv_tasnet/CHECKPOINT.md) |
+| **Mamba-TasNet Size S (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-mamba-s`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-mamba-s) | [`mambatasnet_s_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-mamba-s/mambatasnet_s_dnu2mix_8s_4k_best.pt) (`91.1 MiB`) | [`mambatasnet_s_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-mamba-s/mambatasnet_s_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/mamba_tasnet_s/CHECKPOINT.md) |
 
 ---
 
@@ -193,7 +197,15 @@ BM_CMS/
 │   └── scripts/{generate_dnu2mix.sh,generate_dnu2mix_8s_13k9.sh,create_dnu_metadata.py,create_dnu2mix_metadata.py,create_dnu2mix_from_metadata.py,create_dnu2mix_8s_4k_subset.py}
 ├── experiments/
 │   ├── dnu2mix_8s_4k/
-│   │   └── conv_tasnet/
+│   │   ├── conv_tasnet/
+│   │   │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json
+│   │   │   ├── metrics.jsonl, train_log.txt
+│   │   │   └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
+│   │   ├── mamba_tasnet_s/
+│   │   │   ├── CHECKPOINT.md, resolved_config.yaml, model_params.json
+│   │   │   ├── metrics.jsonl, train_log.txt
+│   │   │   └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
+│   │   └── sepformer/
 │   │       ├── CHECKPOINT.md, resolved_config.yaml, model_params.json
 │   │       ├── metrics.jsonl, train_log.txt
 │   │       └── test_eval_fp32/{test_metrics.json,test_results.csv,samples_manifest.csv,test_eval_fp32.log}
