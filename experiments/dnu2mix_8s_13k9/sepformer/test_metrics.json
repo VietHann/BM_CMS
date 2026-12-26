@@ -1,0 +1,31 @@
+{
+  "model": "SepFormer",
+  "checkpoint": "/data/dnu_vispeech_bm/runs/dnu2mix_8s_13k9_sepformer/checkpoints/best.pt",
+  "checkpoint_epoch": 60,
+  "checkpoint_best_valid_sisdr": 11.311351592262586,
+  "checkpoint_best_valid_sisdri": 11.313302609016498,
+  "test_count": 3000,
+  "param_counts": {
+    "encoder": 4096,
+    "masknet": 25671169,
+    "decoder": 4096,
+    "total": 25679361
+  },
+  "eval_precision": "fp32",
+  "si_sdr_mean_db": 11.0827,
+  "si_sdr_median_db": 11.8301,
+  "si_sdr_std_db": 3.2497,
+  "si_sdri_mean_db": 11.0857,
+  "si_sdri_median_db": 11.8316,
+  "si_sdri_std_db": 3.2466,
+  "sdr_mean_db": 11.6462,
+  "sdr_median_db": 12.3431,
+  "sdri_mean_db": 11.5273,
+  "sdri_median_db": 12.2133,
+  "mean_infer_ms_per_utt": 24.587,
+  "total_audio_sec": 17803.22,
+  "total_infer_sec": 73.76,
+  "rtf_gpu": 0.004143,
+  "speedup_x_realtime": 241.37,
+  "peak_infer_vram_mib": 883.2
+}

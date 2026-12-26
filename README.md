@@ -36,6 +36,20 @@ Prefix slice from `DNU-2Mix-8s-13.9k` (`8 kHz`, `mode=min`, `mix_clean`, unique 
 
 ---
 
+## 1c. `DNU-2Mix-8s-13.9k` Track (`13,900 / 3,000 / 3,000`, `3.0s–8.0s`) — **2/3 Complete**
+
+Libri2Mix `train-100`-matched scale (`8 kHz`, `mode=min`, `mix_clean`, unique cross-speaker pairs verified, speaker-disjoint `17 / 3 / 4`; audit in [`dataset/dnu2mix_8s_13k9/dnu2mix_audit.json`](dataset/dnu2mix_8s_13k9/dnu2mix_audit.json)). Completed models evaluated in **`fp32`** on all **`3,000` held-out test mixtures** (`17,803.22 s`) with a **15-sample matched audio manifest**:
+
+| Model | Params | Best Valid (Ep) | Test `SI-SDR` (Mean / Med) | Test `SI-SDRi` (Mean / Med) | Test `SDR` (Mean) | Test `SDRi` (Mean) | `≥ 10 dB` | Speedup (MI300X) | Peak VRAM |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **SepFormer Vanilla** | `25,679,361` | `11.3114 dB` (`Ep 060`) | **`11.0827` / `11.8301 dB`** | **`11.0857` / `11.8316 dB`** | **`11.6462 dB`** | **`11.5273 dB`** | **`72.37%`** | `241.37×` (`24.587 ms`) | `883.2 MiB` |
+| **Conv-TasNet Vanilla** | `3,475,121` | `8.4085 dB` (`Ep 141`) | **`9.6441` / `10.1569 dB`** | **`9.6472` / `10.1594 dB`** | **`10.2143 dB`** | **`10.0955 dB`** | **`53.10%`** | **`1,092.05×` (`5.434 ms`)** | **`370.9 MiB`** |
+| Mamba-TasNet S (`0.5/0.5`) | `7,926,528` | `9.265 dB` (`Ep 081`, paused) | — | — | — | — | — | — | — |
+
+> **Key Takeaways (`DNU-2Mix-8s-13.9k`):** Both **SepFormer** (`11.0827 dB`, `+1.1651 dB` vs. `4k`) and **Conv-TasNet** (`9.6441 dB`, `+1.1427 dB` vs. `4k`) set all-time track highs on their respective architectures. Note: Conv-TasNet ran Ep `1–79` with `eval_every=5` on lab `3× A30` and Ep `80–200` with `eval_every=1` on `MI300X` (`torch.compile(dynamic=True)`).
+
+---
+
 ## 2. Quantitative Visualizations (300 DPI, Generated from Verified Logs & CSVs)
 
 All figures below are generated deterministically by [`scripts/generate_plots.py`](scripts/generate_plots.py) directly from `metrics.jsonl`, `test_metrics.json`, and `test_results.csv`.
@@ -175,6 +189,8 @@ Checkpoints and 15-sample PIT-aligned WAV comparisons (`samples_manifest.csv` sh
 | **SepFormer Vanilla (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-sepformer`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-sepformer) | [`sepformer_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-sepformer/sepformer_dnu2mix_8s_4k_best.pt) (`304.2 MiB`) | [`sepformer_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-sepformer/sepformer_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/sepformer/CHECKPOINT.md) |
 | **Conv-TasNet Vanilla (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-convtasnet) | [`convtasnet_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-convtasnet/convtasnet_dnu2mix_8s_4k_best.pt) (`39.9 MiB`) | [`convtasnet_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-convtasnet/convtasnet_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/conv_tasnet/CHECKPOINT.md) |
 | **Mamba-TasNet Size S (`8s-4k`)** | [`v1.0-dnu2mix-8s-4k-mamba-s`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-4k-mamba-s) | [`mambatasnet_s_dnu2mix_8s_4k_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-mamba-s/mambatasnet_s_dnu2mix_8s_4k_best.pt) (`91.1 MiB`) | [`mambatasnet_s_dnu2mix_8s_4k_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-4k-mamba-s/mambatasnet_s_dnu2mix_8s_4k_audio_samples.tar.gz) (`5.5 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_4k/mamba_tasnet_s/CHECKPOINT.md) |
+| **SepFormer Vanilla (`8s-13.9k`)** | [`v1.0-dnu2mix-8s-13k9-sepformer`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-13k9-sepformer) | [`sepformer_dnu2mix_8s_13k9_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-13k9-sepformer/sepformer_dnu2mix_8s_13k9_best.pt) (`304.2 MiB`) | [`sepformer_dnu2mix_8s_13k9_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-13k9-sepformer/sepformer_dnu2mix_8s_13k9_audio_samples.tar.gz) (`6.0 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_13k9/sepformer/CHECKPOINT.md) |
+| **Conv-TasNet Vanilla (`8s-13.9k`)** | [`v1.0-dnu2mix-8s-13k9-convtasnet`](https://github.com/VietHann/BM_CMS/releases/tag/v1.0-dnu2mix-8s-13k9-convtasnet) | [`convtasnet_dnu2mix_8s_13k9_best.pt`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-13k9-convtasnet/convtasnet_dnu2mix_8s_13k9_best.pt) (`39.9 MiB`) | [`convtasnet_dnu2mix_8s_13k9_audio_samples.tar.gz`](https://github.com/VietHann/BM_CMS/releases/download/v1.0-dnu2mix-8s-13k9-convtasnet/convtasnet_dnu2mix_8s_13k9_audio_samples.tar.gz) (`6.0 MiB`) | [`CHECKPOINT.md`](experiments/dnu2mix_8s_13k9/conv_tasnet/CHECKPOINT.md) |
 
 ---
 
