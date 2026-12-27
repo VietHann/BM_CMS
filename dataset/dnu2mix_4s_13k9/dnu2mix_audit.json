@@ -1,0 +1,113 @@
+{
+  "dataset_name": "DNU-2Mix-4s-13.9k",
+  "source_dataset": "dnu_raw (DNU-ViSpeech train/dev/test speaker-disjoint splits)",
+  "crop_policy": "fixed 4.000s (32,000 samples @ 8 kHz), max-RMS sliding window (step=0.25s)",
+  "quality_filters": {
+    "min_duration_s": 4.0,
+    "min_rms": 0.0001,
+    "min_lufs_db": -50.0,
+    "max_clip_ratio_at_0.999": 0.01,
+    "require_finite": true
+  },
+  "protocol": "LibriMix exact pairing + pyloudnorm LUFS [-33, -25] on cropped 4s + mix_clean=s1+s2 + resample_poly",
+  "n_src": 2,
+  "freqs": [
+    "8k"
+  ],
+  "modes": [
+    "min"
+  ],
+  "types": [
+    "mix_clean"
+  ],
+  "seed": 72,
+  "splits": {
+    "train": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-4s-13.9k/wav8k/min/metadata/dnu2mix_tr.csv",
+      "num_mixtures": 13900,
+      "unique_pairs": 13900,
+      "num_speakers": 17,
+      "speakers": [
+        "speaker001",
+        "speaker002",
+        "speaker003",
+        "speaker004",
+        "speaker006",
+        "speaker007",
+        "speaker008",
+        "speaker009",
+        "speaker010",
+        "speaker011",
+        "speaker012",
+        "speaker013",
+        "speaker014",
+        "speaker015",
+        "speaker016",
+        "speaker017",
+        "speaker018"
+      ],
+      "source_utts_input": 7904,
+      "source_utts_kept": 7889,
+      "source_utts_rejected": {
+        "too_short_lt_4s": 13,
+        "low_or_nonfinite_lufs": 2
+      },
+      "total_hours": 15.4444,
+      "min_dur_s": 4.0,
+      "median_dur_s": 4.0,
+      "max_dur_s": 4.0,
+      "fixed_samples_8k": 32000,
+      "snr_mean_db": 0.0055,
+      "snr_std_db": 3.3318,
+      "max_linearity_err_pcm16": 3.1e-05
+    },
+    "dev": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-4s-13.9k/wav8k/min/metadata/dnu2mix_cv.csv",
+      "num_mixtures": 3000,
+      "unique_pairs": 3000,
+      "num_speakers": 3,
+      "speakers": [
+        "speaker019",
+        "speaker020",
+        "speaker022"
+      ],
+      "source_utts_input": 1417,
+      "source_utts_kept": 1417,
+      "source_utts_rejected": {},
+      "total_hours": 3.3333,
+      "min_dur_s": 4.0,
+      "median_dur_s": 4.0,
+      "max_dur_s": 4.0,
+      "fixed_samples_8k": 32000,
+      "snr_mean_db": 0.1738,
+      "snr_std_db": 3.3942,
+      "max_linearity_err_pcm16": 3.1e-05
+    },
+    "test": {
+      "sb_csv": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/data/DNU-2Mix-4s-13.9k/wav8k/min/metadata/dnu2mix_tt.csv",
+      "num_mixtures": 3000,
+      "unique_pairs": 3000,
+      "num_speakers": 4,
+      "speakers": [
+        "speaker023",
+        "speaker024",
+        "speaker025",
+        "speaker026"
+      ],
+      "source_utts_input": 1955,
+      "source_utts_kept": 1948,
+      "source_utts_rejected": {
+        "too_short_lt_4s": 7
+      },
+      "total_hours": 3.3333,
+      "min_dur_s": 4.0,
+      "median_dur_s": 4.0,
+      "max_dur_s": 4.0,
+      "fixed_samples_8k": 32000,
+      "snr_mean_db": 0.0072,
+      "snr_std_db": 3.3941,
+      "max_linearity_err_pcm16": 3.1e-05
+    }
+  },
+  "speaker_disjoint_verified": true
+}
