@@ -1,0 +1,6 @@
+{
+  "encoder": 4096,
+  "masknet": 7918336,
+  "decoder": 4096,
+  "total": 7926528
+}

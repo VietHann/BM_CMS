@@ -1,0 +1,30 @@
+{
+  "checkpoint": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/runs/dnu2mix_4s_13k9_mambatasnet_s/checkpoints/best.pt",
+  "checkpoint_epoch": 59,
+  "checkpoint_best_valid_sisdr": 9.513327218212186,
+  "checkpoint_best_valid_sisdri": 9.516493130604426,
+  "test_count": 3000,
+  "param_counts": {
+    "encoder": 4096,
+    "masknet": 7918336,
+    "decoder": 4096,
+    "total": 7926528
+  },
+  "eval_precision": "fp32",
+  "si_sdr_mean_db": 7.5597,
+  "si_sdr_median_db": 8.5678,
+  "si_sdr_std_db": 4.1018,
+  "si_sdri_mean_db": 7.5622,
+  "si_sdri_median_db": 8.6023,
+  "si_sdri_std_db": 4.1047,
+  "sdr_mean_db": 8.549,
+  "sdr_median_db": 9.556,
+  "sdri_mean_db": 8.3765,
+  "sdri_median_db": 9.4028,
+  "mean_infer_ms_per_utt": 58.577,
+  "total_audio_sec": 12000.0,
+  "total_infer_sec": 175.732,
+  "rtf_gpu": 0.014644,
+  "speedup_x_realtime": 68.29,
+  "peak_infer_vram_mib": 392.9
+}
