@@ -1,0 +1,31 @@
+{
+  "model": "SepFormer",
+  "checkpoint": "/media/LabOps-Data/anhlt_backup_ws/DNU-ViSpeech-BM/runs/dnu2mix_4s_13k9_sepformer/checkpoints/best.pt",
+  "checkpoint_epoch": 93,
+  "checkpoint_best_valid_sisdr": 12.029473253885905,
+  "checkpoint_best_valid_sisdri": 12.032639185587565,
+  "test_count": 3000,
+  "param_counts": {
+    "encoder": 4096,
+    "masknet": 25671169,
+    "decoder": 4096,
+    "total": 25679361
+  },
+  "eval_precision": "fp32",
+  "si_sdr_mean_db": 9.3858,
+  "si_sdr_median_db": 9.5183,
+  "si_sdr_std_db": 3.0074,
+  "si_sdri_mean_db": 9.3883,
+  "si_sdri_median_db": 9.5445,
+  "si_sdri_std_db": 3.0094,
+  "sdr_mean_db": 10.2891,
+  "sdr_median_db": 10.4307,
+  "sdri_mean_db": 10.1165,
+  "sdri_median_db": 10.2672,
+  "mean_infer_ms_per_utt": 49.919,
+  "total_audio_sec": 12000.0,
+  "total_infer_sec": 149.757,
+  "rtf_gpu": 0.01248,
+  "speedup_x_realtime": 80.13,
+  "peak_infer_vram_mib": 560.2
+}
